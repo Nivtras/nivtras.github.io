@@ -1,24 +1,115 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agentino: Gizlilik Politikası / Privacy Policy</title>
+<title>Agentino: Privacy Policy</title>
+<!-- 9 dil tek sayfada: her dil kendi <section> bölümünde. Betik adresteki #dil'i, yoksa tarayıcının dilini, o da yoksa
+     İngilizceyi açar. JavaScript kapalıysa bütün diller alt alta görünür. Bir dilde yapılan değişiklik hepsine yapılır. -->
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #1d2a22; }
-  h1 { color: #123d2a; } h2 { color: #123d2a; margin-top: 2rem; }
-  hr { margin: 3rem 0; border: none; border-top: 1px solid #ccd; }
+  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 1rem auto 2rem; padding: 0 1rem; line-height: 1.6; color: #1d2a22; overflow-wrap: break-word; }
+  h1 { color: #123d2a; font-size: clamp(1.4rem, 7vw, 2rem); line-height: 1.25; } h2 { color: #123d2a; margin-top: 2rem; line-height: 1.3; }
+  a { color: #17603f; }
+  nav { display: flex; flex-wrap: wrap; gap: .5rem; }
+  nav a { display: flex; align-items: center; min-height: 44px; padding: 0 .8rem; box-sizing: border-box; border: 1px solid #b9c7be; border-radius: 8px; text-decoration: none; }
+  nav a[aria-current] { background: #17603f; border-color: #17603f; color: #fff; }
+  section + section { margin-top: 3rem; border-top: 1px solid #ccd; }
+  .esas { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #ccd; }
+  html[data-dil] section { display: none; margin-top: 0; border-top: none; scroll-margin-top: 100vh; }
+  html[data-dil="en"] #en,
+  html[data-dil="tr"] #tr,
+  html[data-dil="de"] #de,
+  html[data-dil="fr"] #fr,
+  html[data-dil="it"] #it,
+  html[data-dil="es"] #es,
+  html[data-dil="pt"] #pt,
+  html[data-dil="pl"] #pl,
+  html[data-dil="id"] #id { display: block; }
 </style>
+<script>
+(function () {
+  var kok = document.documentElement;
+  function dil(kod) {
+    kod = (kod || "").toLowerCase().split("-")[0];
+    if (kod === "in") kod = "id";
+    return /^(en|tr|de|fr|it|es|pt|pl|id)$/.test(kod) ? kod : "";
+  }
+  function ac() {
+    var d = dil(location.hash.slice(1)) || dil(navigator.language) || "en";
+    kok.setAttribute("data-dil", d);
+    var bolum = document.getElementById(d);
+    if (!bolum) return;
+    kok.lang = bolum.lang;
+    document.title = bolum.querySelector("h1").textContent;
+    document.querySelectorAll("nav a").forEach(function (a) {
+      if (a.hash === "#" + d) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+  }
+  ac();
+  document.addEventListener("DOMContentLoaded", ac);
+  window.addEventListener("hashchange", function () { ac(); window.scrollTo(0, 0); });
+})();
+</script>
 </head>
 <body>
+<nav aria-label="Language">
+  <a href="#en" lang="en" hreflang="en">English</a>
+  <a href="#tr" lang="tr" hreflang="tr">Türkçe</a>
+  <a href="#de" lang="de" hreflang="de">Deutsch</a>
+  <a href="#fr" lang="fr" hreflang="fr">Français</a>
+  <a href="#it" lang="it" hreflang="it">Italiano</a>
+  <a href="#es" lang="es-419" hreflang="es-419">Español (Latinoamérica)</a>
+  <a href="#pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
+  <a href="#pl" lang="pl" hreflang="pl">Polski</a>
+  <a href="#id" lang="id" hreflang="id">Bahasa Indonesia</a>
+</nav>
+
+<section id="en" lang="en">
+<h1>Agentino: Privacy Policy</h1>
+<p>Last updated: 23 December 2026</p>
+<p>This policy applies to the mobile game <strong>Agentino</strong>, developed by Nivtras Studio.</p>
+
+<h2>In short</h2>
+<p>The game does not send us your personal data and there are no accounts. If you email us, we receive only what is in that email. The game is free and shows ads; the ads are provided by Google, which processes the data below to do so. If you buy the ad-free version, no ads are shown and no new ads are requested.</p>
+
+<h2>Ads (Google AdMob)</h2>
+<p>To serve and measure ads and to prevent fraud, Google Mobile Ads may collect and share:</p>
+<ul>
+  <li>your IP address (which may be used to estimate your general location),</li>
+  <li>the advertising ID and similar device identifiers,</li>
+  <li>interactions with the app (launches, taps, video views),</li>
+  <li>diagnostic information about the performance of the app and the ads.</li>
+</ul>
+<p>This data is sent to Google encrypted; we do not see it. In the European Economic Area, the UK and other regions where consent is required, you are asked before personalised ads are used, and you can change your choice with the <em>Ad and privacy choices</em> button on the start screen or the Agency page (badge at the top left). You can reset or delete the advertising ID in Android settings. Details: <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a>.</p>
+
+<h2>Purchases (Google Play)</h2>
+<p>Payment for the ad-free version is handled by Google Play. We never receive your card or payment details; the game only learns whether the purchase is valid.</p>
+
+<h2>Data stored on your device</h2>
+<p>Your career saves, language choice, custom club names and ad-free status are stored only on your device. Uninstalling the game deletes them; the ad-free version is restored from your Google Play account when you reinstall.</p>
+
+<h2>If you send feedback</h2>
+<p>The <em>Send feedback</em> button opens your email app. The draft already contains the game version, phone model, Android version and the season and week of your career; you can delete these before sending. Nothing reaches us unless you send the email. If you do, we use your email address and message only to reply to you and to improve the game. To have it deleted, write to the address below.</p>
+
+<h2>Children</h2>
+<p>The game is not directed at children under 13.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, the current version will be published on this page.</p>
+
+<h2>Contact</h2>
+<p>Questions: <a href="mailto:Altun.Canmert@outlook.com">Altun.Canmert@outlook.com</a></p>
+
+<p class="esas">If the translations differ, the English text prevails; your statutory consumer rights are not affected.</p>
+</section>
+
+<section id="tr" lang="tr">
 <h1>Agentino: Gizlilik Politikası</h1>
-<p>Son güncelleme: 22 Aralık 2026</p>
+<p>Son güncelleme: 23 Aralık 2026</p>
 <p>Bu politika, Nivtras Studio tarafından geliştirilen <strong>Agentino</strong> mobil oyunu için geçerlidir.</p>
 
 <h2>Kısaca</h2>
-<p>Oyun, kişisel verilerini bize göndermez ve hesap açtırmaz. Bize e-posta yazarsan yalnız o e-postadaki bilgileri alırız. Oyun ücretsizdir ve reklam gösterir; reklamları
-Google sağlar ve bunun için aşağıdaki verileri işler. Reklamsız sürümü satın alırsan reklam gösterilmez ve yeni reklam
-istenmez.</p>
+<p>Oyun, kişisel verilerini bize göndermez ve hesap açtırmaz. Bize e-posta yazarsan yalnız o e-postadaki bilgileri alırız. Oyun ücretsizdir ve reklam gösterir; reklamları Google sağlar ve bunun için aşağıdaki verileri işler. Reklamsız sürümü satın alırsan reklam gösterilmez ve yeni reklam istenmez.</p>
 
 <h2>Reklamlar (Google AdMob)</h2>
 <p>Reklam göstermek, ölçmek ve dolandırıcılığı önlemek için Google Mobile Ads şu verileri toplayabilir ve paylaşabilir:</p>
@@ -28,23 +119,16 @@ istenmez.</p>
   <li>uygulamadaki etkileşimler (açılış, dokunma, video görüntüleme),</li>
   <li>uygulama ve reklam performansına ilişkin tanılama bilgileri.</li>
 </ul>
-<p>Bu veriler Google'a şifreli iletilir; biz görmeyiz. Avrupa Ekonomik Alanı, İngiltere ve onay gereken diğer bölgelerde
-kişiselleştirilmiş reklamlar için önce iznin istenir; kararını açılış ekranındaki ya da
-Ajans sayfasındaki (sol üstteki rozet) <em>Reklam ve gizlilik tercihleri</em> düğmesinden değiştirebilirsin. Reklam kimliğini Android ayarlarından sıfırlayabilir ya da silebilirsin.
-Ayrıntılar: <a href="https://policies.google.com/technologies/partner-sites">Google, iş ortağı sitelerindeki verileri nasıl kullanır</a>.</p>
+<p>Bu veriler Google'a şifreli iletilir; biz görmeyiz. Avrupa Ekonomik Alanı, İngiltere ve onay gereken diğer bölgelerde kişiselleştirilmiş reklamlar için önce iznin istenir; kararını açılış ekranındaki ya da Ajans sayfasındaki (sol üstteki rozet) <em>Reklam ve gizlilik tercihleri</em> düğmesinden değiştirebilirsin. Reklam kimliğini Android ayarlarından sıfırlayabilir ya da silebilirsin. Ayrıntılar: <a href="https://policies.google.com/technologies/partner-sites">Google, iş ortağı sitelerindeki verileri nasıl kullanır</a>.</p>
 
 <h2>Satın alma (Google Play)</h2>
-<p>Reklamsız sürümün ödemesini Google Play alır. Kart ya da ödeme bilgilerin bize ulaşmaz; oyun yalnız satın almanın
-geçerli olup olmadığını öğrenir.</p>
+<p>Reklamsız sürümün ödemesini Google Play alır. Kart ya da ödeme bilgilerin bize ulaşmaz; oyun yalnız satın almanın geçerli olup olmadığını öğrenir.</p>
 
 <h2>Cihazında saklananlar</h2>
-<p>Kariyer kayıtların, dil seçimin, verdiğin kulüp adları ve reklamsız sürüm bilgisi yalnızca cihazında saklanır.
-Oyunu kaldırdığında silinir; reklamsız sürüm, oyunu yeniden kurunca Google Play hesabından geri yüklenir.</p>
+<p>Kariyer kayıtların, dil seçimin, verdiğin kulüp adları ve reklamsız sürüm bilgisi yalnızca cihazında saklanır. Oyunu kaldırdığında silinir; reklamsız sürüm, oyunu yeniden kurunca Google Play hesabından geri yüklenir.</p>
 
 <h2>Görüş bildirirsen</h2>
-<p><em>Görüş bildir</em> düğmesi e-posta uygulamanı açar. Taslakta oyun sürümü, telefon modeli, Android sürümü ve kariyerindeki
-sezon ile hafta hazır yazılıdır; göndermeden önce silebilirsin. Sen göndermedikçe bize bir şey ulaşmaz. Gönderirsen e-posta
-adresini ve yazdıklarını yalnız sana yanıt vermek ve oyunu düzeltmek için kullanırız. Silinmesini istersen aşağıdaki adrese yaz.</p>
+<p><em>Görüş bildir</em> düğmesi e-posta uygulamanı açar. Taslakta oyun sürümü, telefon modeli, Android sürümü ve kariyerindeki sezon ile hafta hazır yazılıdır; göndermeden önce silebilirsin. Sen göndermedikçe bize bir şey ulaşmaz. Gönderirsen e-posta adresini ve yazdıklarını yalnız sana yanıt vermek ve oyunu düzeltmek için kullanırız. Silinmesini istersen aşağıdaki adrese yaz.</p>
 
 <h2>Çocuklar</h2>
 <p>Oyun 13 yaşından küçüklere yönelik değildir.</p>
@@ -55,51 +139,280 @@ adresini ve yazdıklarını yalnız sana yanıt vermek ve oyunu düzeltmek için
 <h2>İletişim</h2>
 <p>Sorular için: <a href="mailto:Altun.Canmert@outlook.com">Altun.Canmert@outlook.com</a></p>
 
-<hr>
+<p class="esas">Çeviriler arasında fark olursa İngilizce metin esas alınır; yasal tüketici hakların saklıdır.</p>
+</section>
 
-<h1>Agentino: Privacy Policy</h1>
-<p>Last updated: 22 December 2026</p>
-<p>This policy applies to the mobile game <strong>Agentino</strong>, developed by Nivtras Studio.</p>
+<section id="de" lang="de">
+<h1>Agentino: Datenschutzerklärung</h1>
+<p>Letzte Aktualisierung: 23. Dezember 2026</p>
+<p>Diese Erklärung gilt für das Handyspiel <strong>Agentino</strong>, entwickelt von Nivtras Studio.</p>
 
-<h2>In short</h2>
-<p>The game does not send us your personal data and there are no accounts. If you email us, we receive only what is in that email. The game is free and shows ads; the ads are
-provided by Google, which processes the data below to do so. If you buy the ad-free version, no ads are shown and no new
-ads are requested.</p>
+<h2>Kurz gesagt</h2>
+<p>Das Spiel sendet uns keine persönlichen Daten und braucht kein Konto. Wenn du uns eine E-Mail schreibst, erhalten wir nur, was in dieser E-Mail steht. Das Spiel ist kostenlos und zeigt Werbung; die Werbung kommt von Google, das dafür die unten genannten Daten verarbeitet. Wenn du die werbefreie Version kaufst, wird keine Werbung mehr angezeigt und keine neue angefordert.</p>
 
-<h2>Ads (Google AdMob)</h2>
-<p>To serve and measure ads and to prevent fraud, Google Mobile Ads may collect and share:</p>
+<h2>Werbung (Google AdMob)</h2>
+<p>Um Werbung auszuliefern und zu messen und um Betrug zu verhindern, kann Google Mobile Ads folgende Daten erheben und weitergeben:</p>
 <ul>
-  <li>your IP address (which may be used to estimate your general location),</li>
-  <li>the advertising ID and similar device identifiers,</li>
-  <li>interactions with the app (launches, taps, video views),</li>
-  <li>diagnostic information about the performance of the app and the ads.</li>
+  <li>deine IP-Adresse (mit ihr lässt sich dein ungefährer Standort schätzen),</li>
+  <li>die Werbe-ID und ähnliche Gerätekennungen,</li>
+  <li>Interaktionen mit der App (Starts, Berührungen, Videoaufrufe),</li>
+  <li>Diagnosedaten zur Leistung der App und der Werbung.</li>
 </ul>
-<p>This data is sent to Google encrypted; we do not see it. In the European Economic Area, the UK and other regions where
-consent is required, you are asked before personalised ads are used, and you can change your choice with the
-<em>Ad and privacy choices</em> button on the start screen or the agency page (badge at the top left). You can reset or delete the advertising ID in Android settings.
-Details: <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a>.</p>
+<p>Diese Daten werden verschlüsselt an Google übertragen; wir sehen sie nicht. Im Europäischen Wirtschaftsraum, im Vereinigten Königreich und in anderen Regionen, in denen eine Einwilligung nötig ist, wirst du gefragt, bevor personalisierte Werbung eingesetzt wird. Deine Entscheidung kannst du mit der Schaltfläche <em>Werbung und Datenschutz</em> auf dem Startbildschirm oder auf der Agenturseite (Abzeichen oben links) ändern. Die Werbe-ID kannst du in den Android-Einstellungen zurücksetzen oder löschen. Einzelheiten: <a href="https://policies.google.com/technologies/partner-sites">Wie Google Daten von Websites oder Apps verwendet, die Google-Dienste nutzen</a>.</p>
 
-<h2>Purchases (Google Play)</h2>
-<p>Payment for the ad-free version is handled by Google Play. We never receive your card or payment details; the game only
-learns whether the purchase is valid.</p>
+<h2>Käufe (Google Play)</h2>
+<p>Die Zahlung für die werbefreie Version wickelt Google Play ab. Deine Karten- oder Zahlungsdaten erhalten wir nie; das Spiel erfährt nur, ob der Kauf gültig ist.</p>
 
-<h2>Data stored on your device</h2>
-<p>Your career saves, language choice, custom club names and ad-free status are stored only on your device. Uninstalling
-the game deletes them; the ad-free version is restored from your Google Play account when you reinstall.</p>
+<h2>Auf deinem Gerät gespeicherte Daten</h2>
+<p>Deine Karriere-Spielstände, deine Sprachauswahl, die von dir vergebenen Klubnamen und der Status der werbefreien Version werden nur auf deinem Gerät gespeichert. Wenn du das Spiel deinstallierst, werden sie gelöscht; die werbefreie Version wird bei einer Neuinstallation über dein Google-Play-Konto wiederhergestellt.</p>
 
-<h2>If you send feedback</h2>
-<p>The feedback button opens your email app. The draft already contains the game version, phone model, Android version and
-the season and week of your career; you can delete these before sending. Nothing reaches us unless you send the email. If you
-do, we use your email address and message only to reply to you and to improve the game. To have it deleted, write to the
-address below.</p>
+<h2>Wenn du Feedback sendest</h2>
+<p>Die Schaltfläche <em>Feedback senden</em> öffnet deine E-Mail-App. Im Entwurf stehen bereits Spielversion, Handymodell, Android-Version sowie Saison und Woche deiner Karriere; du kannst sie vor dem Senden löschen. Solange du die E-Mail nicht abschickst, erreicht uns nichts. Wenn du sie abschickst, verwenden wir deine E-Mail-Adresse und deinen Text nur, um dir zu antworten und das Spiel zu verbessern. Wenn du möchtest, dass wir sie löschen, schreib an die Adresse unten.</p>
 
-<h2>Children</h2>
-<p>The game is not directed at children under 13.</p>
+<h2>Kinder</h2>
+<p>Das Spiel richtet sich nicht an Kinder unter 13 Jahren.</p>
 
-<h2>Changes</h2>
-<p>If this policy changes, the current version will be published on this page.</p>
+<h2>Änderungen</h2>
+<p>Wenn sich diese Erklärung ändert, wird die aktuelle Fassung auf dieser Seite veröffentlicht.</p>
+
+<h2>Kontakt</h2>
+<p>Fragen: <a href="mailto:Altun.Canmert@outlook.com">Altun.Canmert@outlook.com</a></p>
+
+<p class="esas">Bei Abweichungen zwischen den Übersetzungen ist der englische Text maßgeblich; deine gesetzlichen Verbraucherrechte bleiben unberührt.</p>
+</section>
+
+<section id="fr" lang="fr">
+<h1>Agentino : Politique de confidentialité</h1>
+<p>Dernière mise à jour : 23 décembre 2026</p>
+<p>Cette politique s’applique au jeu mobile <strong>Agentino</strong>, développé par Nivtras Studio.</p>
+
+<h2>En bref</h2>
+<p>Le jeu ne nous envoie pas tes données personnelles et ne demande pas de compte. Si tu nous écris un e-mail, nous recevons uniquement ce qu’il contient. Le jeu est gratuit et affiche des pubs ; elles sont fournies par Google, qui traite pour cela les données ci-dessous. Si tu achètes la version sans pub, aucune pub n’est affichée et aucune nouvelle pub n’est demandée.</p>
+
+<h2>Pubs (Google AdMob)</h2>
+<p>Pour diffuser et mesurer les pubs et pour empêcher la fraude, Google Mobile Ads peut collecter et partager :</p>
+<ul>
+  <li>ton adresse IP (qui peut servir à estimer ta position approximative),</li>
+  <li>l’identifiant publicitaire et d’autres identifiants d’appareil similaires,</li>
+  <li>les interactions avec l’appli (ouvertures, touchers, vidéos vues),</li>
+  <li>des données de diagnostic sur les performances de l’appli et des pubs.</li>
+</ul>
+<p>Ces données sont transmises à Google sous forme chiffrée ; nous ne les voyons pas. Dans l’Espace économique européen, au Royaume-Uni et dans les autres régions où le consentement est requis, on te demande ton accord avant d’utiliser des pubs personnalisées, et tu peux changer d’avis avec le bouton <em>Choix de pub et de confidentialité</em> sur l’écran d’accueil ou sur la page Agence (badge en haut à gauche). Tu peux réinitialiser ou supprimer l’identifiant publicitaire dans les paramètres d’Android. Détails : <a href="https://policies.google.com/technologies/partner-sites">Comment Google utilise les informations des sites ou applis qui utilisent ses services</a>.</p>
+
+<h2>Achats (Google Play)</h2>
+<p>Le paiement de la version sans pub passe par Google Play. Nous ne recevons jamais tes données de carte ou de paiement ; le jeu apprend seulement si l’achat est valide.</p>
+
+<h2>Données enregistrées sur ton appareil</h2>
+<p>Tes sauvegardes de carrière, ton choix de langue, les noms que tu donnes aux clubs et l’état de la version sans pub sont enregistrés uniquement sur ton appareil. Désinstaller le jeu les supprime ; la version sans pub est restaurée depuis ton compte Google Play quand tu réinstalles le jeu.</p>
+
+<h2>Si tu donnes ton avis</h2>
+<p>Le bouton <em>Donner ton avis</em> ouvre ton appli e-mail. Le brouillon contient déjà la version du jeu, le modèle du téléphone, la version d’Android ainsi que la saison et la semaine de ta carrière ; tu peux les effacer avant l’envoi. Rien ne nous parvient tant que tu n’envoies pas l’e-mail. Si tu l’envoies, nous utilisons ton adresse e-mail et ton message uniquement pour te répondre et améliorer le jeu. Pour les faire supprimer, écris à l’adresse ci-dessous.</p>
+
+<h2>Enfants</h2>
+<p>Le jeu ne s’adresse pas aux enfants de moins de 13 ans.</p>
+
+<h2>Modifications</h2>
+<p>Si cette politique change, la version à jour sera publiée sur cette page.</p>
 
 <h2>Contact</h2>
-<p>Questions: <a href="mailto:Altun.Canmert@outlook.com">Altun.Canmert@outlook.com</a></p>
+<p>Questions : <a href="mailto:Altun.Canmert@outlook.com">Altun.Canmert@outlook.com</a></p>
+
+<p class="esas">En cas de différence entre les traductions, le texte anglais fait foi ; tes droits légaux de consommateur restent inchangés.</p>
+</section>
+
+<section id="it" lang="it">
+<h1>Agentino: Informativa sulla privacy</h1>
+<p>Ultimo aggiornamento: 23 dicembre 2026</p>
+<p>Questa informativa si applica al gioco per dispositivi mobili <strong>Agentino</strong>, sviluppato da Nivtras Studio.</p>
+
+<h2>In breve</h2>
+<p>Il gioco non ci invia i tuoi dati personali e non richiede un account. Se ci scrivi un'e-mail, riceviamo solo quello che contiene. Il gioco è gratuito e mostra pubblicità; la pubblicità è fornita da Google, che per questo tratta i dati indicati sotto. Se acquisti la versione senza pubblicità, non viene mostrata alcuna pubblicità e non ne viene richiesta di nuova.</p>
+
+<h2>Pubblicità (Google AdMob)</h2>
+<p>Per mostrare e misurare la pubblicità e per prevenire le frodi, Google Mobile Ads può raccogliere e condividere:</p>
+<ul>
+  <li>il tuo indirizzo IP (che può servire a stimare la tua posizione approssimativa),</li>
+  <li>l'ID pubblicità e identificatori del dispositivo simili,</li>
+  <li>le interazioni con l'app (avvii, tocchi, visualizzazioni di video),</li>
+  <li>dati di diagnostica sulle prestazioni dell'app e della pubblicità.</li>
+</ul>
+<p>Questi dati vengono inviati a Google in forma cifrata; noi non li vediamo. Nello Spazio economico europeo, nel Regno Unito e nelle altre aree in cui serve il consenso, ti viene chiesto prima di usare pubblicità personalizzata, e puoi cambiare la tua scelta con il pulsante <em>Scelte su pubblicità e privacy</em> nella schermata iniziale o nella pagina Agenzia (distintivo in alto a sinistra). Puoi reimpostare o eliminare l'ID pubblicità nelle impostazioni di Android. Dettagli: <a href="https://policies.google.com/technologies/partner-sites">Come Google utilizza le informazioni di siti o app che usano i suoi servizi</a>.</p>
+
+<h2>Acquisti (Google Play)</h2>
+<p>Il pagamento della versione senza pubblicità è gestito da Google Play. Non riceviamo mai i dati della tua carta o del pagamento; il gioco sa solo se l'acquisto è valido.</p>
+
+<h2>Dati salvati sul tuo dispositivo</h2>
+<p>I salvataggi della carriera, la lingua scelta, i nomi che dai ai club e lo stato della versione senza pubblicità sono salvati solo sul tuo dispositivo. Se disinstalli il gioco vengono eliminati; la versione senza pubblicità viene ripristinata dal tuo account Google Play quando lo reinstalli.</p>
+
+<h2>Se invii un parere</h2>
+<p>Il pulsante <em>Invia un parere</em> apre la tua app e-mail. La bozza contiene già versione del gioco, modello del telefono, versione di Android, stagione e settimana della tua carriera; puoi cancellarli prima dell'invio. Non ci arriva nulla finché non invii l'e-mail. Se la invii, usiamo il tuo indirizzo e-mail e il messaggio solo per risponderti e migliorare il gioco. Se vuoi che vengano eliminati, scrivi all'indirizzo qui sotto.</p>
+
+<h2>Bambini</h2>
+<p>Il gioco non è rivolto ai minori di 13 anni.</p>
+
+<h2>Modifiche</h2>
+<p>Se questa informativa cambia, la versione aggiornata sarà pubblicata su questa pagina.</p>
+
+<h2>Contatti</h2>
+<p>Domande: <a href="mailto:Altun.Canmert@outlook.com">Altun.Canmert@outlook.com</a></p>
+
+<p class="esas">In caso di differenze tra le traduzioni fa fede il testo inglese; restano salvi i tuoi diritti di consumatore previsti dalla legge.</p>
+</section>
+
+<section id="es" lang="es-419">
+<h1>Agentino: Política de privacidad</h1>
+<p>Última actualización: 23 de diciembre de 2026</p>
+<p>Esta política se aplica al juego para celular <strong>Agentino</strong>, desarrollado por Nivtras Studio.</p>
+
+<h2>En resumen</h2>
+<p>El juego no nos envía tus datos personales ni pide una cuenta. Si nos escribes un correo, solo recibimos lo que hay en ese correo. El juego es gratuito y muestra anuncios; los proporciona Google, que para ello trata los datos que se indican abajo. Si compras la versión sin anuncios, no se muestran anuncios ni se solicitan nuevos.</p>
+
+<h2>Anuncios (Google AdMob)</h2>
+<p>Para mostrar y medir los anuncios y para prevenir el fraude, Google Mobile Ads puede recopilar y compartir:</p>
+<ul>
+  <li>tu dirección IP (que puede usarse para estimar tu ubicación general),</li>
+  <li>el ID de publicidad e identificadores de dispositivo similares,</li>
+  <li>las interacciones con la app (aperturas, toques, videos vistos),</li>
+  <li>datos de diagnóstico sobre el rendimiento de la app y de los anuncios.</li>
+</ul>
+<p>Estos datos se envían a Google cifrados; nosotros no los vemos. En el Espacio Económico Europeo, el Reino Unido y otras regiones donde se requiere consentimiento, se te pregunta antes de usar anuncios personalizados, y puedes cambiar tu decisión con el botón <em>Opciones de anuncios y privacidad</em> en la pantalla de inicio o en la página Agencia (insignia arriba a la izquierda). Puedes restablecer o eliminar el ID de publicidad en los ajustes de Android. Detalles: <a href="https://policies.google.com/technologies/partner-sites">Cómo usa Google la información de sitios o apps que utilizan sus servicios</a>.</p>
+
+<h2>Compras (Google Play)</h2>
+<p>El pago de la versión sin anuncios lo gestiona Google Play. Nunca recibimos los datos de tu tarjeta ni de tu pago; el juego solo sabe si la compra es válida.</p>
+
+<h2>Datos guardados en tu dispositivo</h2>
+<p>Tus partidas guardadas, el idioma que elegiste, los nombres que les pones a los clubes y el estado de la versión sin anuncios se guardan solo en tu dispositivo. Al desinstalar el juego se eliminan; la versión sin anuncios se restaura desde tu cuenta de Google Play cuando lo vuelves a instalar.</p>
+
+<h2>Si envías comentarios</h2>
+<p>El botón <em>Enviar comentarios</em> abre tu app de correo. El borrador ya contiene la versión del juego, el modelo del teléfono, la versión de Android y la temporada y semana de tu carrera; puedes borrarlos antes de enviarlo. No nos llega nada si no envías el correo. Si lo envías, usamos tu dirección de correo y tu mensaje solo para responderte y mejorar el juego. Si quieres que los eliminemos, escribe a la dirección de abajo.</p>
+
+<h2>Niños</h2>
+<p>El juego no está dirigido a menores de 13 años.</p>
+
+<h2>Cambios</h2>
+<p>Si esta política cambia, la versión vigente se publicará en esta página.</p>
+
+<h2>Contacto</h2>
+<p>Preguntas: <a href="mailto:Altun.Canmert@outlook.com">Altun.Canmert@outlook.com</a></p>
+
+<p class="esas">Si hay diferencias entre las traducciones, prevalece el texto en inglés; tus derechos legales como consumidor no se ven afectados.</p>
+</section>
+
+<section id="pt" lang="pt-BR">
+<h1>Agentino: Política de Privacidade</h1>
+<p>Última atualização: 23 de dezembro de 2026</p>
+<p>Esta política se aplica ao jogo para celular <strong>Agentino</strong>, desenvolvido pelo Nivtras Studio.</p>
+
+<h2>Em resumo</h2>
+<p>O jogo não nos envia seus dados pessoais e não pede conta. Se você nos escrever um e-mail, recebemos só o que está nele. O jogo é gratuito e exibe anúncios; eles são fornecidos pelo Google, que para isso trata os dados abaixo. Se você comprar a versão sem anúncios, nenhum anúncio é exibido e nenhum novo anúncio é solicitado.</p>
+
+<h2>Anúncios (Google AdMob)</h2>
+<p>Para exibir e medir anúncios e para evitar fraudes, o Google Mobile Ads pode coletar e compartilhar:</p>
+<ul>
+  <li>seu endereço IP (que pode ser usado para estimar sua localização aproximada),</li>
+  <li>o ID de publicidade e identificadores de dispositivo semelhantes,</li>
+  <li>interações com o app (aberturas, toques, visualizações de vídeo),</li>
+  <li>dados de diagnóstico sobre o desempenho do app e dos anúncios.</li>
+</ul>
+<p>Esses dados são enviados ao Google criptografados; nós não os vemos. No Espaço Econômico Europeu, no Reino Unido e em outras regiões onde o consentimento é exigido, sua permissão é pedida antes de usar anúncios personalizados, e você pode mudar sua escolha com o botão <em>Opções de anúncios e privacidade</em> na tela inicial ou na página Agência (distintivo no canto superior esquerdo). Você pode redefinir ou excluir o ID de publicidade nas configurações do Android. Detalhes: <a href="https://policies.google.com/technologies/partner-sites">Como o Google usa informações de sites ou apps que utilizam seus serviços</a>.</p>
+
+<h2>Compras (Google Play)</h2>
+<p>O pagamento da versão sem anúncios é feito pelo Google Play. Nunca recebemos os dados do seu cartão ou do pagamento; o jogo só fica sabendo se a compra é válida.</p>
+
+<h2>Dados salvos no seu aparelho</h2>
+<p>Suas carreiras salvas, o idioma escolhido, os nomes que você dá aos clubes e o status da versão sem anúncios ficam salvos apenas no seu aparelho. Desinstalar o jogo apaga tudo isso; a versão sem anúncios é restaurada pela sua conta do Google Play quando você reinstala.</p>
+
+<h2>Se você enviar sua opinião</h2>
+<p>O botão <em>Enviar opinião</em> abre seu app de e-mail. O rascunho já traz a versão do jogo, o modelo do celular, a versão do Android e a temporada e a semana da sua carreira; você pode apagar isso antes de enviar. Nada chega até nós se você não enviar o e-mail. Se enviar, usamos seu endereço de e-mail e sua mensagem só para responder e melhorar o jogo. Se quiser que sejam excluídos, escreva para o endereço abaixo.</p>
+
+<h2>Crianças</h2>
+<p>O jogo não é direcionado a menores de 13 anos.</p>
+
+<h2>Alterações</h2>
+<p>Se esta política mudar, a versão atual será publicada nesta página.</p>
+
+<h2>Contato</h2>
+<p>Dúvidas: <a href="mailto:Altun.Canmert@outlook.com">Altun.Canmert@outlook.com</a></p>
+
+<p class="esas">Se houver diferença entre as traduções, prevalece o texto em inglês; seus direitos legais de consumidor ficam preservados.</p>
+</section>
+
+<section id="pl" lang="pl">
+<h1>Agentino: Polityka prywatności</h1>
+<p>Ostatnia aktualizacja: 23 grudnia 2026</p>
+<p>Ta polityka dotyczy gry mobilnej <strong>Agentino</strong>, której twórcą jest Nivtras Studio.</p>
+
+<h2>W skrócie</h2>
+<p>Gra nie wysyła nam twoich danych osobowych i nie wymaga konta. Jeśli napiszesz do nas e-mail, otrzymamy tylko to, co się w nim znajduje. Gra jest darmowa i wyświetla reklamy; dostarcza je Google, które w tym celu przetwarza dane wymienione poniżej. Jeśli kupisz wersję bez reklam, reklamy nie będą wyświetlane, a gra nie będzie prosić o nowe.</p>
+
+<h2>Reklamy (Google AdMob)</h2>
+<p>Aby wyświetlać i mierzyć reklamy oraz zapobiegać oszustwom, Google Mobile Ads może zbierać i udostępniać:</p>
+<ul>
+  <li>twój adres IP (może posłużyć do oszacowania przybliżonej lokalizacji),</li>
+  <li>identyfikator reklamowy i podobne identyfikatory urządzenia,</li>
+  <li>interakcje z aplikacją (uruchomienia, dotknięcia, obejrzenia wideo),</li>
+  <li>dane diagnostyczne o działaniu aplikacji i reklam.</li>
+</ul>
+<p>Dane te są przesyłane do Google w postaci zaszyfrowanej; my ich nie widzimy. W Europejskim Obszarze Gospodarczym, Wielkiej Brytanii i innych regionach, w których wymagana jest zgoda, pojawi się prośba o nią, zanim zostaną użyte reklamy spersonalizowane, a decyzję możesz zmienić przyciskiem <em>Reklamy i prywatność</em> na ekranie startowym lub na stronie Agencja (odznaka w lewym górnym rogu). Identyfikator reklamowy możesz zresetować lub usunąć w ustawieniach Androida. Szczegóły: <a href="https://policies.google.com/technologies/partner-sites">Jak Google wykorzystuje informacje z witryn lub aplikacji korzystających z jego usług</a>.</p>
+
+<h2>Zakupy (Google Play)</h2>
+<p>Płatność za wersję bez reklam obsługuje Google Play. Nigdy nie otrzymujemy danych twojej karty ani płatności; gra dowiaduje się tylko, czy zakup jest ważny.</p>
+
+<h2>Dane zapisane na twoim urządzeniu</h2>
+<p>Zapisy kariery, wybrany język, nadane przez ciebie nazwy klubów i informacja o wersji bez reklam są przechowywane tylko na twoim urządzeniu. Odinstalowanie gry je usuwa; wersja bez reklam zostanie przywrócona z twojego konta Google Play po ponownej instalacji.</p>
+
+<h2>Jeśli wyślesz opinię</h2>
+<p>Przycisk <em>Wyślij opinię</em> otwiera twoją aplikację e-mail. Szkic zawiera już wersję gry, model telefonu, wersję Androida oraz sezon i tydzień twojej kariery; możesz je usunąć przed wysłaniem. Dopóki nie wyślesz e-maila, nic do nas nie dociera. Jeśli go wyślesz, użyjemy twojego adresu e-mail i wiadomości tylko po to, by ci odpowiedzieć i ulepszyć grę. Jeśli chcesz, żebyśmy je usunęli, napisz na adres podany poniżej.</p>
+
+<h2>Dzieci</h2>
+<p>Gra nie jest skierowana do dzieci poniżej 13 lat.</p>
+
+<h2>Zmiany</h2>
+<p>Jeśli ta polityka się zmieni, aktualna wersja zostanie opublikowana na tej stronie.</p>
+
+<h2>Kontakt</h2>
+<p>Pytania: <a href="mailto:Altun.Canmert@outlook.com">Altun.Canmert@outlook.com</a></p>
+
+<p class="esas">W razie różnic między tłumaczeniami rozstrzyga tekst angielski; twoje ustawowe prawa konsumenta pozostają nienaruszone.</p>
+</section>
+
+<section id="id" lang="id">
+<h1>Agentino: Kebijakan Privasi</h1>
+<p>Terakhir diperbarui: 23 Desember 2026</p>
+<p>Kebijakan ini berlaku untuk gim seluler <strong>Agentino</strong> yang dikembangkan oleh Nivtras Studio.</p>
+
+<h2>Singkatnya</h2>
+<p>Gim ini tidak mengirim data pribadimu kepada kami dan tidak butuh akun. Kalau kamu mengirim email kepada kami, kami hanya menerima isi email itu. Gim ini gratis dan menampilkan iklan; iklan disediakan oleh Google, yang untuk itu memproses data di bawah ini. Kalau kamu membeli versi bebas iklan, iklan tidak ditampilkan dan iklan baru tidak diminta.</p>
+
+<h2>Iklan (Google AdMob)</h2>
+<p>Untuk menayangkan dan mengukur iklan serta mencegah penipuan, Google Mobile Ads dapat mengumpulkan dan membagikan:</p>
+<ul>
+  <li>alamat IP-mu (yang dapat dipakai untuk memperkirakan lokasi umummu),</li>
+  <li>ID iklan dan pengenal perangkat serupa,</li>
+  <li>interaksi dengan aplikasi (pembukaan, ketukan, penayangan video),</li>
+  <li>data diagnostik tentang kinerja aplikasi dan iklan.</li>
+</ul>
+<p>Data ini dikirim ke Google dalam bentuk terenkripsi; kami tidak melihatnya. Di Wilayah Ekonomi Eropa, Britania Raya, dan wilayah lain yang mewajibkan persetujuan, kamu akan ditanya sebelum iklan yang dipersonalisasi digunakan, dan kamu bisa mengubah pilihanmu lewat tombol <em>Pilihan iklan dan privasi</em> di layar awal atau halaman Agensi (lencana di kiri atas). Kamu bisa menyetel ulang atau menghapus ID iklan di setelan Android. Selengkapnya: <a href="https://policies.google.com/technologies/partner-sites">Cara Google menggunakan informasi dari situs atau aplikasi yang memakai layanannya</a>.</p>
+
+<h2>Pembelian (Google Play)</h2>
+<p>Pembayaran versi bebas iklan ditangani Google Play. Kami tidak pernah menerima data kartu atau pembayaranmu; gim hanya mengetahui apakah pembelian itu sah.</p>
+
+<h2>Data yang disimpan di perangkatmu</h2>
+<p>Simpanan kariermu, pilihan bahasa, nama klub yang kamu buat, dan status versi bebas iklan hanya disimpan di perangkatmu. Semuanya terhapus saat kamu mencopot gim; versi bebas iklan dipulihkan dari akun Google Play-mu saat kamu memasang gim lagi.</p>
+
+<h2>Kalau kamu mengirim masukan</h2>
+<p>Tombol <em>Kirim masukan</em> membuka aplikasi emailmu. Drafnya sudah berisi versi gim, model ponsel, versi Android, serta musim dan minggu kariermu; kamu bisa menghapusnya sebelum mengirim. Tidak ada yang sampai kepada kami selama kamu tidak mengirim email itu. Kalau kamu mengirimnya, kami memakai alamat email dan pesanmu hanya untuk membalas dan memperbaiki gim. Kalau ingin dihapus, tulis ke alamat di bawah.</p>
+
+<h2>Anak-anak</h2>
+<p>Gim ini tidak ditujukan untuk anak di bawah 13 tahun.</p>
+
+<h2>Perubahan</h2>
+<p>Kalau kebijakan ini berubah, versi terbarunya akan diterbitkan di halaman ini.</p>
+
+<h2>Kontak</h2>
+<p>Pertanyaan: <a href="mailto:Altun.Canmert@outlook.com">Altun.Canmert@outlook.com</a></p>
+
+<p class="esas">Kalau ada perbedaan antarterjemahan, teks bahasa Inggris yang berlaku; hak konsumenmu menurut hukum tetap terjaga.</p>
+</section>
 </body>
 </html>

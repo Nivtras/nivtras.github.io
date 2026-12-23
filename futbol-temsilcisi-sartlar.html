@@ -1,113 +1,409 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agentino: Kullanım Şartları / Terms of Service</title>
+<title>Agentino: Terms of Service</title>
+<!-- 9 dil tek sayfada: her dil kendi <section> bölümünde. Betik adresteki #dil'i, yoksa tarayıcının dilini, o da yoksa
+     İngilizceyi açar. JavaScript kapalıysa bütün diller alt alta görünür. Bir dilde yapılan değişiklik hepsine yapılır. -->
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #1d2a22; }
-  h1 { color: #123d2a; } h2 { color: #123d2a; margin-top: 2rem; }
-  hr { margin: 3rem 0; border: none; border-top: 1px solid #ccd; }
+  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 1rem auto 2rem; padding: 0 1rem; line-height: 1.6; color: #1d2a22; overflow-wrap: break-word; }
+  h1 { color: #123d2a; font-size: clamp(1.4rem, 7vw, 2rem); line-height: 1.25; } h2 { color: #123d2a; margin-top: 2rem; line-height: 1.3; }
+  a { color: #17603f; }
+  nav { display: flex; flex-wrap: wrap; gap: .5rem; }
+  nav a { display: flex; align-items: center; min-height: 44px; padding: 0 .8rem; box-sizing: border-box; border: 1px solid #b9c7be; border-radius: 8px; text-decoration: none; }
+  nav a[aria-current] { background: #17603f; border-color: #17603f; color: #fff; }
+  section + section { margin-top: 3rem; border-top: 1px solid #ccd; }
+  .esas { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #ccd; }
+  html[data-dil] section { display: none; margin-top: 0; border-top: none; scroll-margin-top: 100vh; }
+  html[data-dil="en"] #en,
+  html[data-dil="tr"] #tr,
+  html[data-dil="de"] #de,
+  html[data-dil="fr"] #fr,
+  html[data-dil="it"] #it,
+  html[data-dil="es"] #es,
+  html[data-dil="pt"] #pt,
+  html[data-dil="pl"] #pl,
+  html[data-dil="id"] #id { display: block; }
 </style>
+<script>
+(function () {
+  var kok = document.documentElement;
+  function dil(kod) {
+    kod = (kod || "").toLowerCase().split("-")[0];
+    if (kod === "in") kod = "id";
+    return /^(en|tr|de|fr|it|es|pt|pl|id)$/.test(kod) ? kod : "";
+  }
+  function ac() {
+    var d = dil(location.hash.slice(1)) || dil(navigator.language) || "en";
+    kok.setAttribute("data-dil", d);
+    var bolum = document.getElementById(d);
+    if (!bolum) return;
+    kok.lang = bolum.lang;
+    document.title = bolum.querySelector("h1").textContent;
+    document.querySelectorAll("nav a").forEach(function (a) {
+      if (a.hash === "#" + d) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+  }
+  ac();
+  document.addEventListener("DOMContentLoaded", ac);
+  window.addEventListener("hashchange", function () { ac(); window.scrollTo(0, 0); });
+})();
+</script>
 </head>
 <body>
-<h1>Agentino: Kullanım Şartları</h1>
-<p>Son güncelleme: 22 Aralık 2026</p>
-<p>Bu şartlar, Nivtras Studio (Mert Can Altun, Türkiye) tarafından sunulan <strong>Agentino</strong> mobil oyunu için
-geçerlidir. Oyunu kullanarak bu şartları kabul edersin. Kabul etmiyorsan oyunu kullanma.</p>
+<nav aria-label="Language">
+  <a href="#en" lang="en" hreflang="en">English</a>
+  <a href="#tr" lang="tr" hreflang="tr">Türkçe</a>
+  <a href="#de" lang="de" hreflang="de">Deutsch</a>
+  <a href="#fr" lang="fr" hreflang="fr">Français</a>
+  <a href="#it" lang="it" hreflang="it">Italiano</a>
+  <a href="#es" lang="es-419" hreflang="es-419">Español (Latinoamérica)</a>
+  <a href="#pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a>
+  <a href="#pl" lang="pl" hreflang="pl">Polski</a>
+  <a href="#id" lang="id" hreflang="id">Bahasa Indonesia</a>
+</nav>
 
-<h2>Kullanım hakkı</h2>
-<p>Oyunu kişisel ve ticari olmayan amaçla kullanman için sana devredilemeyen, münhasır olmayan bir kullanım hakkı veririz.
-Oyunun kodu, görselleri ve metinleri bize ya da lisans verenlerimize aittir. Yasanın izin verdiği durumlar dışında oyunu
-kopyalayıp dağıtamaz, satamaz ya da değiştirilmiş sürümlerini yayımlayamazsın. Oynanış videosu ve ekran görüntüsü
-paylaşabilirsin.</p>
-
-<h2>Yaş</h2>
-<p>Oyun 13 yaşından küçüklere yönelik değildir. Reşit değilsen satın almadan önce velinden izin al.</p>
-
-<h2>Reklamlar ve reklamsız sürüm</h2>
-<p>Oyun ücretsizdir ve reklam gösterir. İstersen Google Play üzerinden tek seferlik ödemeyle reklamları kaldırabilirsin.
-Bu bir abonelik değildir. Fiyat, satın almadan önce Google Play'de gösterilir. Satın alma, aynı Google Play hesabıyla
-oyunu yeniden kurduğunda geri yüklenir.</p>
-
-<h2>İade</h2>
-<p>Ödemeyi Google Play alır. İade isteğini <a href="https://support.google.com/googleplay/answer/2479637">Google Play</a>
-üzerinden ya da bize yazarak iletebilirsin. Yasadan doğan cayma ve iade hakların saklıdır.</p>
-
-<h2>Kayıtların</h2>
-<p>Kariyer kayıtların yalnızca cihazında tutulur. Oyunu kaldırırsan, verilerini silersen ya da cihazını değiştirirsen
-kayıtların kaybolabilir; bizde kopyası olmadığı için geri getiremeyiz.</p>
-
-<h2>Kurgu</h2>
-<p>Oyundaki oyuncular, kulüpler ve olaylar kurgudur. Oyunun gerçek kulüpler, ligler, federasyonlar ya da futbolcularla
-bir bağlantısı yoktur. Kulüplere verdiğin adlar yalnızca senin cihazında görünür.</p>
-
-<h2>Güncellemeler ve sorumluluk</h2>
-<p>Oyunu güncelleyebilir, değiştirebilir ya da sunmayı bırakabiliriz. Oyunun kesintisiz ve hatasız çalışacağını garanti
-edemeyiz. Yasanın izin verdiği ölçüde, oyunun kullanımından doğan dolaylı zararlardan sorumlu değiliz. Bu şartlardaki hiçbir
-madde, yasaya göre sınırlanamayan sorumluluğumuzu ya da tüketici haklarını ortadan kaldırmaz.</p>
-
-<h2>Uygulanacak hukuk</h2>
-<p>Bu şartlara Türkiye Cumhuriyeti hukuku uygulanır. Tüketiciysen, yaşadığın ülkenin vazgeçilemez tüketici koruma kuralları
-ve o ülkenin yetkili mercilerine başvurma hakkın saklıdır.</p>
-
-<h2>Değişiklikler</h2>
-<p>Bu şartlar değişirse güncel hâli ve tarihi bu sayfada yayımlanır.</p>
-
-<h2>Gizlilik ve iletişim</h2>
-<p>Veriler için <a href="futbol-temsilcisi-gizlilik.html">gizlilik politikasına</a> bak.
-Sorular için: <a href="mailto:Altun.Canmert@outlook.com">Altun.Canmert@outlook.com</a></p>
-
-<hr>
-
-<div lang="en">
+<section id="en" lang="en">
 <h1>Agentino: Terms of Service</h1>
-<p>Last updated: 22 December 2026</p>
-<p>These terms apply to the mobile game <strong>Agentino</strong>, offered by Nivtras Studio
-(Mert Can Altun, Türkiye). By using the game you accept these terms. If you do not accept them, do not use the game.</p>
+<p>Last updated: 23 December 2026</p>
+<p>These terms apply to the mobile game <strong>Agentino</strong>, offered by Nivtras Studio (Mert Can Altun, Türkiye). By using the game you accept these terms. If you do not accept them, do not use the game.</p>
 
 <h2>Licence</h2>
-<p>We grant you a non-exclusive, non-transferable right to use the game for personal, non-commercial purposes. The code,
-artwork and text belong to us or our licensors. Except where the law allows it, you may not copy and distribute the game, sell
-it or publish modified versions. You may share gameplay videos and screenshots.</p>
+<p>We grant you a non-exclusive, non-transferable right to use the game for personal, non-commercial purposes. The code, artwork and text belong to us or our licensors. Except where the law allows it, you may not copy and distribute the game, sell it or publish modified versions. You may share gameplay videos and screenshots.</p>
 
 <h2>Age</h2>
-<p>The game is not directed at children under 13. If you are a minor, get permission from your parent or guardian before
-making a purchase.</p>
+<p>The game is not directed at children under 13. If you are a minor, get permission from your parent or guardian before making a purchase.</p>
 
 <h2>Ads and the ad-free version</h2>
-<p>The game is free and shows ads. You can remove the ads with a one-time payment through Google Play. This is not a
-subscription. The price is shown on Google Play before you buy. The purchase is restored when you reinstall the game with the
-same Google Play account.</p>
+<p>The game is free and shows ads. You can remove the ads with a one-time payment through Google Play. This is not a subscription. The price is shown on Google Play before you buy. The purchase is restored when you reinstall the game with the same Google Play account.</p>
 
 <h2>Refunds</h2>
-<p>Payments are handled by Google Play. You can request a refund through
-<a href="https://support.google.com/googleplay/answer/2479637">Google Play</a> or by writing to us. Your statutory withdrawal
-and refund rights are not affected.</p>
+<p>Payments are handled by Google Play. You can request a refund through <a href="https://support.google.com/googleplay/answer/2479637">Google Play</a> or by writing to us. Your statutory withdrawal and refund rights are not affected.</p>
 
 <h2>Your saves</h2>
-<p>Your career saves are stored only on your device. They may be lost if you uninstall the game, clear its data or change
-devices. We hold no copy, so we cannot restore them.</p>
+<p>Your career saves are stored only on your device. They may be lost if you uninstall the game, clear its data or change devices. We hold no copy, so we cannot restore them.</p>
 
 <h2>Fiction</h2>
-<p>The players, clubs and events in the game are fictional. The game is not affiliated with any real club, league, federation
-or footballer. Names you give to clubs are visible only on your device.</p>
+<p>The players, clubs and events in the game are fictional. The game is not affiliated with any real club, league, federation or footballer. Names you give to clubs are visible only on your device.</p>
 
 <h2>Updates and liability</h2>
-<p>We may update, change or stop offering the game. We cannot guarantee that it will run without interruptions or errors. To
-the extent permitted by law, we are not liable for indirect losses arising from use of the game. Nothing in these terms limits
-liability that cannot be limited by law, or removes your consumer rights.</p>
+<p>We may update, change or stop offering the game. We cannot guarantee that it will run without interruptions or errors. To the extent permitted by law, we are not liable for indirect losses arising from use of the game. Nothing in these terms limits liability that cannot be limited by law, or removes your consumer rights.</p>
 
 <h2>Governing law</h2>
-<p>These terms are governed by the laws of the Republic of Türkiye. If you are a consumer, you keep the mandatory consumer
-protections of the country where you live and the right to turn to its competent courts and authorities.</p>
+<p>These terms are governed by the laws of the Republic of Türkiye. If you are a consumer, you keep the mandatory consumer protections of the country where you live and the right to turn to its competent courts and authorities.</p>
 
 <h2>Changes</h2>
 <p>If these terms change, the current version and its date will be published on this page.</p>
 
 <h2>Privacy and contact</h2>
-<p>For data, see the <a href="futbol-temsilcisi-gizlilik.html">privacy policy</a>.
-Questions: <a href="mailto:Altun.Canmert@outlook.com">Altun.Canmert@outlook.com</a></p>
-</div>
+<p>For data, see the <a href="futbol-temsilcisi-gizlilik.html#en">privacy policy</a>. Questions: <a href="mailto:Altun.Canmert@outlook.com">Altun.Canmert@outlook.com</a></p>
+
+<p class="esas">If the translations differ, the English text prevails; your statutory consumer rights are not affected.</p>
+</section>
+
+<section id="tr" lang="tr">
+<h1>Agentino: Kullanım Şartları</h1>
+<p>Son güncelleme: 23 Aralık 2026</p>
+<p>Bu şartlar, Nivtras Studio (Mert Can Altun, Türkiye) tarafından sunulan <strong>Agentino</strong> mobil oyunu için geçerlidir. Oyunu kullanarak bu şartları kabul edersin. Kabul etmiyorsan oyunu kullanma.</p>
+
+<h2>Kullanım hakkı</h2>
+<p>Oyunu kişisel ve ticari olmayan amaçla kullanman için sana devredilemeyen, münhasır olmayan bir kullanım hakkı veririz. Oyunun kodu, görselleri ve metinleri bize ya da lisans verenlerimize aittir. Yasanın izin verdiği durumlar dışında oyunu kopyalayıp dağıtamaz, satamaz ya da değiştirilmiş sürümlerini yayımlayamazsın. Oynanış videosu ve ekran görüntüsü paylaşabilirsin.</p>
+
+<h2>Yaş</h2>
+<p>Oyun 13 yaşından küçüklere yönelik değildir. Reşit değilsen satın almadan önce velinden izin al.</p>
+
+<h2>Reklamlar ve reklamsız sürüm</h2>
+<p>Oyun ücretsizdir ve reklam gösterir. İstersen Google Play üzerinden tek seferlik ödemeyle reklamları kaldırabilirsin. Bu bir abonelik değildir. Fiyat, satın almadan önce Google Play'de gösterilir. Satın alma, aynı Google Play hesabıyla oyunu yeniden kurduğunda geri yüklenir.</p>
+
+<h2>İade</h2>
+<p>Ödemeyi Google Play alır. İade isteğini <a href="https://support.google.com/googleplay/answer/2479637">Google Play</a> üzerinden ya da bize yazarak iletebilirsin. Yasadan doğan cayma ve iade hakların saklıdır.</p>
+
+<h2>Kayıtların</h2>
+<p>Kariyer kayıtların yalnızca cihazında tutulur. Oyunu kaldırırsan, verilerini silersen ya da cihazını değiştirirsen kayıtların kaybolabilir; bizde kopyası olmadığı için geri getiremeyiz.</p>
+
+<h2>Kurgu</h2>
+<p>Oyundaki oyuncular, kulüpler ve olaylar kurgudur. Oyunun gerçek kulüpler, ligler, federasyonlar ya da futbolcularla bir bağlantısı yoktur. Kulüplere verdiğin adlar yalnızca senin cihazında görünür.</p>
+
+<h2>Güncellemeler ve sorumluluk</h2>
+<p>Oyunu güncelleyebilir, değiştirebilir ya da sunmayı bırakabiliriz. Oyunun kesintisiz ve hatasız çalışacağını garanti edemeyiz. Yasanın izin verdiği ölçüde, oyunun kullanımından doğan dolaylı zararlardan sorumlu değiliz. Bu şartlardaki hiçbir madde, yasaya göre sınırlanamayan sorumluluğumuzu ya da tüketici haklarını ortadan kaldırmaz.</p>
+
+<h2>Uygulanacak hukuk</h2>
+<p>Bu şartlara Türkiye Cumhuriyeti hukuku uygulanır. Tüketiciysen, yaşadığın ülkenin vazgeçilemez tüketici koruma kuralları ve o ülkenin yetkili mercilerine başvurma hakkın saklıdır.</p>
+
+<h2>Değişiklikler</h2>
+<p>Bu şartlar değişirse güncel hâli ve tarihi bu sayfada yayımlanır.</p>
+
+<h2>Gizlilik ve iletişim</h2>
+<p>Veriler için <a href="futbol-temsilcisi-gizlilik.html#tr">gizlilik politikasına</a> bak. Sorular için: <a href="mailto:Altun.Canmert@outlook.com">Altun.Canmert@outlook.com</a></p>
+
+<p class="esas">Çeviriler arasında fark olursa İngilizce metin esas alınır; yasal tüketici hakların saklıdır.</p>
+</section>
+
+<section id="de" lang="de">
+<h1>Agentino: Nutzungsbedingungen</h1>
+<p>Letzte Aktualisierung: 23. Dezember 2026</p>
+<p>Diese Bedingungen gelten für das Handyspiel <strong>Agentino</strong>, angeboten von Nivtras Studio (Mert Can Altun, Türkei). Mit der Nutzung des Spiels akzeptierst du diese Bedingungen. Wenn du sie nicht akzeptierst, nutze das Spiel nicht.</p>
+
+<h2>Nutzungsrecht</h2>
+<p>Wir räumen dir ein nicht ausschließliches, nicht übertragbares Recht ein, das Spiel für persönliche, nicht kommerzielle Zwecke zu nutzen. Code, Grafiken und Texte gehören uns oder unseren Lizenzgebern. Außer in den gesetzlich erlaubten Fällen darfst du das Spiel nicht kopieren und verbreiten, nicht verkaufen und keine veränderten Versionen veröffentlichen. Gameplay-Videos und Screenshots darfst du teilen.</p>
+
+<h2>Alter</h2>
+<p>Das Spiel richtet sich nicht an Kinder unter 13 Jahren. Wenn du minderjährig bist, hol dir vor einem Kauf die Erlaubnis deiner Eltern oder Erziehungsberechtigten.</p>
+
+<h2>Werbung und werbefreie Version</h2>
+<p>Das Spiel ist kostenlos und zeigt Werbung. Mit einer einmaligen Zahlung über Google Play kannst du die Werbung entfernen. Das ist kein Abo. Der Preis wird dir vor dem Kauf bei Google Play angezeigt. Der Kauf wird wiederhergestellt, wenn du das Spiel mit demselben Google-Play-Konto neu installierst.</p>
+
+<h2>Erstattung</h2>
+<p>Zahlungen wickelt Google Play ab. Eine Erstattung kannst du über <a href="https://support.google.com/googleplay/answer/2479637">Google Play</a> oder per Nachricht an uns beantragen. Deine gesetzlichen Widerrufs- und Erstattungsrechte bleiben unberührt.</p>
+
+<h2>Deine Spielstände</h2>
+<p>Deine Karriere-Spielstände werden nur auf deinem Gerät gespeichert. Sie können verloren gehen, wenn du das Spiel deinstallierst, seine Daten löschst oder das Gerät wechselst. Wir haben keine Kopie und können sie deshalb nicht wiederherstellen.</p>
+
+<h2>Fiktion</h2>
+<p>Spieler, Klubs und Ereignisse im Spiel sind frei erfunden. Das Spiel steht in keiner Verbindung zu echten Klubs, Ligen, Verbänden oder Fußballern. Namen, die du Klubs gibst, sind nur auf deinem Gerät sichtbar.</p>
+
+<h2>Aktualisierungen und Haftung</h2>
+<p>Wir können das Spiel aktualisieren, ändern oder nicht länger anbieten. Wir können nicht garantieren, dass es ohne Unterbrechungen und Fehler läuft. Soweit gesetzlich zulässig, haften wir nicht für indirekte Schäden, die aus der Nutzung des Spiels entstehen. Nichts in diesen Bedingungen beschränkt eine Haftung, die gesetzlich nicht beschränkt werden kann, oder nimmt dir deine Verbraucherrechte.</p>
+
+<h2>Anwendbares Recht</h2>
+<p>Für diese Bedingungen gilt das Recht der Republik Türkei. Bist du Verbraucher, bleiben dir der zwingende Verbraucherschutz des Landes, in dem du lebst, und das Recht, dich an die dort zuständigen Gerichte und Behörden zu wenden.</p>
+
+<h2>Änderungen</h2>
+<p>Wenn sich diese Bedingungen ändern, werden die aktuelle Fassung und ihr Datum auf dieser Seite veröffentlicht.</p>
+
+<h2>Datenschutz und Kontakt</h2>
+<p>Informationen zu Daten findest du in der <a href="futbol-temsilcisi-gizlilik.html#de">Datenschutzerklärung</a>. Fragen: <a href="mailto:Altun.Canmert@outlook.com">Altun.Canmert@outlook.com</a></p>
+
+<p class="esas">Bei Abweichungen zwischen den Übersetzungen ist der englische Text maßgeblich; deine gesetzlichen Verbraucherrechte bleiben unberührt.</p>
+</section>
+
+<section id="fr" lang="fr">
+<h1>Agentino : Conditions d’utilisation</h1>
+<p>Dernière mise à jour : 23 décembre 2026</p>
+<p>Ces conditions s’appliquent au jeu mobile <strong>Agentino</strong>, proposé par Nivtras Studio (Mert Can Altun, Turquie). En utilisant le jeu, tu acceptes ces conditions. Si tu ne les acceptes pas, n’utilise pas le jeu.</p>
+
+<h2>Droit d’utilisation</h2>
+<p>Nous t’accordons un droit non exclusif et non transférable d’utiliser le jeu à des fins personnelles et non commerciales. Le code, les visuels et les textes nous appartiennent ou appartiennent à nos concédants de licence. Sauf dans les cas permis par la loi, tu ne peux pas copier et distribuer le jeu, le vendre ni publier des versions modifiées. Tu peux partager des vidéos de jeu et des captures d’écran.</p>
+
+<h2>Âge</h2>
+<p>Le jeu ne s’adresse pas aux enfants de moins de 13 ans. Si tu n’as pas atteint la majorité, demande l’autorisation d’un parent ou tuteur avant tout achat.</p>
+
+<h2>Pubs et version sans pub</h2>
+<p>Le jeu est gratuit et affiche des pubs. Tu peux les supprimer par un paiement unique via Google Play. Ce n’est pas un abonnement. Le prix est affiché sur Google Play avant l’achat. L’achat est restauré quand tu réinstalles le jeu avec le même compte Google Play.</p>
+
+<h2>Remboursements</h2>
+<p>Les paiements passent par Google Play. Tu peux demander un remboursement via <a href="https://support.google.com/googleplay/answer/2479637">Google Play</a> ou en nous écrivant. Tes droits légaux de rétractation et de remboursement restent inchangés.</p>
+
+<h2>Tes sauvegardes</h2>
+<p>Tes sauvegardes de carrière sont enregistrées uniquement sur ton appareil. Elles peuvent être perdues si tu désinstalles le jeu, effaces ses données ou changes d’appareil. Nous n’en avons aucune copie et ne pouvons donc pas les restaurer.</p>
+
+<h2>Fiction</h2>
+<p>Les joueurs, les clubs et les événements du jeu sont fictifs. Le jeu n’est lié à aucun club, championnat, fédération ou footballeur réel. Les noms que tu donnes aux clubs ne sont visibles que sur ton appareil.</p>
+
+<h2>Mises à jour et responsabilité</h2>
+<p>Nous pouvons mettre à jour ou modifier le jeu, ou cesser de le proposer. Nous ne pouvons pas garantir qu’il fonctionnera sans interruption ni erreur. Dans la mesure permise par la loi, nous ne sommes pas responsables des dommages indirects résultant de l’utilisation du jeu. Rien dans ces conditions ne limite une responsabilité qui ne peut pas être limitée par la loi ni ne supprime tes droits de consommateur.</p>
+
+<h2>Droit applicable</h2>
+<p>Ces conditions sont régies par le droit de la République de Turquie. Si tu es un consommateur, tu conserves la protection impérative des consommateurs du pays où tu vis et le droit de t’adresser à ses tribunaux et autorités compétents.</p>
+
+<h2>Modifications</h2>
+<p>Si ces conditions changent, la version à jour et sa date seront publiées sur cette page.</p>
+
+<h2>Confidentialité et contact</h2>
+<p>Pour les données, consulte la <a href="futbol-temsilcisi-gizlilik.html#fr">politique de confidentialité</a>. Questions : <a href="mailto:Altun.Canmert@outlook.com">Altun.Canmert@outlook.com</a></p>
+
+<p class="esas">En cas de différence entre les traductions, le texte anglais fait foi ; tes droits légaux de consommateur restent inchangés.</p>
+</section>
+
+<section id="it" lang="it">
+<h1>Agentino: Condizioni d'uso</h1>
+<p>Ultimo aggiornamento: 23 dicembre 2026</p>
+<p>Queste condizioni si applicano al gioco per dispositivi mobili <strong>Agentino</strong>, offerto da Nivtras Studio (Mert Can Altun, Turchia). Usando il gioco accetti queste condizioni. Se non le accetti, non usare il gioco.</p>
+
+<h2>Diritto d'uso</h2>
+<p>Ti concediamo un diritto non esclusivo e non trasferibile di usare il gioco per scopi personali e non commerciali. Il codice, la grafica e i testi appartengono a noi o ai nostri licenzianti. Salvo nei casi consentiti dalla legge, non puoi copiare e distribuire il gioco, venderlo o pubblicarne versioni modificate. Puoi condividere video di gioco e screenshot.</p>
+
+<h2>Età</h2>
+<p>Il gioco non è rivolto ai minori di 13 anni. Se sei minorenne, chiedi il permesso a un genitore o a un tutore prima di fare un acquisto.</p>
+
+<h2>Pubblicità e versione senza pubblicità</h2>
+<p>Il gioco è gratuito e mostra pubblicità. Puoi rimuoverla con un pagamento unico tramite Google Play. Non è un abbonamento. Il prezzo viene mostrato su Google Play prima dell'acquisto. L'acquisto viene ripristinato quando reinstalli il gioco con lo stesso account Google Play.</p>
+
+<h2>Rimborsi</h2>
+<p>I pagamenti sono gestiti da Google Play. Puoi chiedere un rimborso tramite <a href="https://support.google.com/googleplay/answer/2479637">Google Play</a> o scrivendoci. Restano salvi i tuoi diritti di recesso e di rimborso previsti dalla legge.</p>
+
+<h2>I tuoi salvataggi</h2>
+<p>I salvataggi della carriera si trovano solo sul tuo dispositivo. Possono andare persi se disinstalli il gioco, ne cancelli i dati o cambi dispositivo. Non ne abbiamo una copia, quindi non possiamo recuperarli.</p>
+
+<h2>Finzione</h2>
+<p>I giocatori, i club e gli eventi del gioco sono di fantasia. Il gioco non è collegato ad alcun club, campionato, federazione o calciatore reale. I nomi che dai ai club sono visibili solo sul tuo dispositivo.</p>
+
+<h2>Aggiornamenti e responsabilità</h2>
+<p>Possiamo aggiornare o modificare il gioco, o smettere di offrirlo. Non possiamo garantire che funzioni senza interruzioni o errori. Nei limiti consentiti dalla legge, non siamo responsabili dei danni indiretti derivanti dall'uso del gioco. Nulla in queste condizioni limita una responsabilità che per legge non può essere limitata, né elimina i tuoi diritti di consumatore.</p>
+
+<h2>Legge applicabile</h2>
+<p>Queste condizioni sono regolate dal diritto della Repubblica di Turchia. Se sei un consumatore, conservi le tutele inderogabili previste per i consumatori dal Paese in cui vivi e il diritto di rivolgerti ai suoi tribunali e alle sue autorità competenti.</p>
+
+<h2>Modifiche</h2>
+<p>Se queste condizioni cambiano, la versione aggiornata e la relativa data saranno pubblicate su questa pagina.</p>
+
+<h2>Privacy e contatti</h2>
+<p>Per i dati, consulta l'<a href="futbol-temsilcisi-gizlilik.html#it">informativa sulla privacy</a>. Domande: <a href="mailto:Altun.Canmert@outlook.com">Altun.Canmert@outlook.com</a></p>
+
+<p class="esas">In caso di differenze tra le traduzioni fa fede il testo inglese; restano salvi i tuoi diritti di consumatore previsti dalla legge.</p>
+</section>
+
+<section id="es" lang="es-419">
+<h1>Agentino: Términos de uso</h1>
+<p>Última actualización: 23 de diciembre de 2026</p>
+<p>Estos términos se aplican al juego para celular <strong>Agentino</strong>, ofrecido por Nivtras Studio (Mert Can Altun, Turquía). Al usar el juego aceptas estos términos. Si no los aceptas, no uses el juego.</p>
+
+<h2>Licencia de uso</h2>
+<p>Te concedemos un derecho no exclusivo e intransferible para usar el juego con fines personales y no comerciales. El código, el arte y los textos nos pertenecen a nosotros o a nuestros licenciantes. Salvo en los casos que permite la ley, no puedes copiar y distribuir el juego, venderlo ni publicar versiones modificadas. Puedes compartir videos del juego y capturas de pantalla.</p>
+
+<h2>Edad</h2>
+<p>El juego no está dirigido a menores de 13 años. Si eres menor de edad, pide permiso a tu madre, padre o tutor antes de hacer una compra.</p>
+
+<h2>Anuncios y versión sin anuncios</h2>
+<p>El juego es gratuito y muestra anuncios. Puedes quitarlos con un pago único a través de Google Play. No es una suscripción. El precio se muestra en Google Play antes de comprar. La compra se restaura cuando vuelves a instalar el juego con la misma cuenta de Google Play.</p>
+
+<h2>Reembolsos</h2>
+<p>Los pagos los gestiona Google Play. Puedes pedir un reembolso a través de <a href="https://support.google.com/googleplay/answer/2479637">Google Play</a> o escribiéndonos. Tus derechos legales de desistimiento y reembolso no se ven afectados.</p>
+
+<h2>Tus partidas guardadas</h2>
+<p>Tus partidas guardadas están solo en tu dispositivo. Pueden perderse si desinstalas el juego, borras sus datos o cambias de dispositivo. No tenemos ninguna copia, así que no podemos recuperarlas.</p>
+
+<h2>Ficción</h2>
+<p>Los jugadores, los clubes y los hechos del juego son ficticios. El juego no está vinculado a ningún club, liga, federación ni futbolista real. Los nombres que les pones a los clubes solo se ven en tu dispositivo.</p>
+
+<h2>Actualizaciones y responsabilidad</h2>
+<p>Podemos actualizar o modificar el juego, o dejar de ofrecerlo. No podemos garantizar que funcione sin interrupciones ni errores. En la medida en que lo permita la ley, no somos responsables de los daños indirectos derivados del uso del juego. Nada en estos términos limita una responsabilidad que la ley no permita limitar ni elimina tus derechos como consumidor.</p>
+
+<h2>Ley aplicable</h2>
+<p>Estos términos se rigen por las leyes de la República de Turquía. Si eres consumidor, conservas las normas obligatorias de protección al consumidor del país donde vives y el derecho de acudir a sus tribunales y autoridades competentes.</p>
+
+<h2>Cambios</h2>
+<p>Si estos términos cambian, la versión vigente y su fecha se publicarán en esta página.</p>
+
+<h2>Privacidad y contacto</h2>
+<p>Para los datos, consulta la <a href="futbol-temsilcisi-gizlilik.html#es">política de privacidad</a>. Preguntas: <a href="mailto:Altun.Canmert@outlook.com">Altun.Canmert@outlook.com</a></p>
+
+<p class="esas">Si hay diferencias entre las traducciones, prevalece el texto en inglés; tus derechos legales como consumidor no se ven afectados.</p>
+</section>
+
+<section id="pt" lang="pt-BR">
+<h1>Agentino: Termos de Uso</h1>
+<p>Última atualização: 23 de dezembro de 2026</p>
+<p>Estes termos se aplicam ao jogo para celular <strong>Agentino</strong>, oferecido pelo Nivtras Studio (Mert Can Altun, Turquia). Ao usar o jogo, você aceita estes termos. Se não aceitar, não use o jogo.</p>
+
+<h2>Licença de uso</h2>
+<p>Concedemos a você um direito não exclusivo e intransferível de usar o jogo para fins pessoais e não comerciais. O código, a arte e os textos pertencem a nós ou aos nossos licenciadores. Exceto nos casos permitidos por lei, você não pode copiar e distribuir o jogo, vendê-lo nem publicar versões modificadas. Você pode compartilhar vídeos do jogo e capturas de tela.</p>
+
+<h2>Idade</h2>
+<p>O jogo não é direcionado a menores de 13 anos. Se você é menor de idade, peça permissão aos seus pais ou responsáveis antes de fazer uma compra.</p>
+
+<h2>Anúncios e versão sem anúncios</h2>
+<p>O jogo é gratuito e exibe anúncios. Você pode remover os anúncios com um pagamento único pelo Google Play. Não é uma assinatura. O preço aparece no Google Play antes da compra. A compra é restaurada quando você reinstala o jogo com a mesma conta do Google Play.</p>
+
+<h2>Reembolsos</h2>
+<p>Os pagamentos são feitos pelo Google Play. Você pode pedir reembolso pelo <a href="https://support.google.com/googleplay/answer/2479637">Google Play</a> ou escrevendo para nós. Seus direitos legais de arrependimento e reembolso ficam preservados.</p>
+
+<h2>Suas carreiras salvas</h2>
+<p>Suas carreiras ficam salvas apenas no seu aparelho. Elas podem ser perdidas se você desinstalar o jogo, apagar os dados dele ou trocar de aparelho. Não temos cópia, então não podemos recuperá-las.</p>
+
+<h2>Ficção</h2>
+<p>Os jogadores, os clubes e os acontecimentos do jogo são fictícios. O jogo não tem vínculo com nenhum clube, liga, federação ou jogador de futebol real. Os nomes que você dá aos clubes só aparecem no seu aparelho.</p>
+
+<h2>Atualizações e responsabilidade</h2>
+<p>Podemos atualizar ou alterar o jogo, ou deixar de oferecê-lo. Não podemos garantir que ele funcione sem interrupções ou erros. Na medida permitida por lei, não somos responsáveis por danos indiretos decorrentes do uso do jogo. Nada nestes termos limita uma responsabilidade que não possa ser limitada por lei nem retira seus direitos de consumidor.</p>
+
+<h2>Lei aplicável</h2>
+<p>Estes termos são regidos pelas leis da República da Turquia. Se você é consumidor, mantém as proteções obrigatórias ao consumidor do país onde vive e o direito de recorrer aos tribunais e às autoridades competentes desse país.</p>
+
+<h2>Alterações</h2>
+<p>Se estes termos mudarem, a versão atual e a data dela serão publicadas nesta página.</p>
+
+<h2>Privacidade e contato</h2>
+<p>Sobre dados, consulte a <a href="futbol-temsilcisi-gizlilik.html#pt">política de privacidade</a>. Dúvidas: <a href="mailto:Altun.Canmert@outlook.com">Altun.Canmert@outlook.com</a></p>
+
+<p class="esas">Se houver diferença entre as traduções, prevalece o texto em inglês; seus direitos legais de consumidor ficam preservados.</p>
+</section>
+
+<section id="pl" lang="pl">
+<h1>Agentino: Warunki korzystania</h1>
+<p>Ostatnia aktualizacja: 23 grudnia 2026</p>
+<p>Te warunki dotyczą gry mobilnej <strong>Agentino</strong>, którą oferuje Nivtras Studio (Mert Can Altun, Turcja). Korzystając z gry, akceptujesz te warunki. Jeśli ich nie akceptujesz, nie korzystaj z gry.</p>
+
+<h2>Prawo do korzystania</h2>
+<p>Udzielamy ci niewyłącznego, niezbywalnego prawa do korzystania z gry w celach osobistych i niekomercyjnych. Kod, grafika i teksty należą do nas lub naszych licencjodawców. Poza przypadkami dozwolonymi przez prawo nie wolno ci kopiować i rozpowszechniać gry, sprzedawać jej ani publikować zmienionych wersji. Możesz udostępniać filmy z rozgrywki i zrzuty ekranu.</p>
+
+<h2>Wiek</h2>
+<p>Gra nie jest skierowana do dzieci poniżej 13 lat. Jeśli nie jesteś osobą pełnoletnią, przed zakupem poproś o zgodę rodzica lub opiekuna.</p>
+
+<h2>Reklamy i wersja bez reklam</h2>
+<p>Gra jest darmowa i wyświetla reklamy. Możesz je usunąć jednorazową płatnością przez Google Play. To nie jest subskrypcja. Cena jest pokazana w Google Play przed zakupem. Zakup zostanie przywrócony, gdy ponownie zainstalujesz grę na tym samym koncie Google Play.</p>
+
+<h2>Zwroty</h2>
+<p>Płatności obsługuje Google Play. O zwrot możesz poprosić przez <a href="https://support.google.com/googleplay/answer/2479637">Google Play</a> lub pisząc do nas. Twoje ustawowe prawa do odstąpienia od umowy i zwrotu pozostają nienaruszone.</p>
+
+<h2>Twoje zapisy</h2>
+<p>Zapisy kariery są przechowywane tylko na twoim urządzeniu. Możesz je utracić, jeśli odinstalujesz grę, wyczyścisz jej dane lub zmienisz urządzenie. Nie mamy ich kopii, więc nie możemy ich przywrócić.</p>
+
+<h2>Fikcja</h2>
+<p>Zawodnicy, kluby i wydarzenia w grze są fikcyjne. Gra nie jest powiązana z żadnym prawdziwym klubem, ligą, federacją ani piłkarzem. Nazwy, które nadajesz klubom, są widoczne tylko na twoim urządzeniu.</p>
+
+<h2>Aktualizacje i odpowiedzialność</h2>
+<p>Możemy aktualizować lub zmieniać grę albo przestać ją oferować. Nie możemy zagwarantować, że będzie działać bez przerw i błędów. W zakresie dozwolonym przez prawo nie odpowiadamy za szkody pośrednie wynikające z korzystania z gry. Żadne z tych postanowień nie ogranicza odpowiedzialności, której prawo nie pozwala ograniczyć, ani nie odbiera ci praw konsumenta.</p>
+
+<h2>Prawo właściwe</h2>
+<p>Te warunki podlegają prawu Republiki Turcji. Jeśli jesteś konsumentem, zachowujesz bezwzględnie obowiązującą ochronę konsumentów kraju, w którym mieszkasz, oraz prawo zwrócenia się do jego właściwych sądów i organów.</p>
+
+<h2>Zmiany</h2>
+<p>Jeśli te warunki się zmienią, aktualna wersja i jej data zostaną opublikowane na tej stronie.</p>
+
+<h2>Prywatność i kontakt</h2>
+<p>Informacje o danych znajdziesz w <a href="futbol-temsilcisi-gizlilik.html#pl">polityce prywatności</a>. Pytania: <a href="mailto:Altun.Canmert@outlook.com">Altun.Canmert@outlook.com</a></p>
+
+<p class="esas">W razie różnic między tłumaczeniami rozstrzyga tekst angielski; twoje ustawowe prawa konsumenta pozostają nienaruszone.</p>
+</section>
+
+<section id="id" lang="id">
+<h1>Agentino: Ketentuan Penggunaan</h1>
+<p>Terakhir diperbarui: 23 Desember 2026</p>
+<p>Ketentuan ini berlaku untuk gim seluler <strong>Agentino</strong> yang disediakan oleh Nivtras Studio (Mert Can Altun, Turki). Dengan memakai gim ini, kamu menerima ketentuan ini. Kalau kamu tidak menerimanya, jangan gunakan gim ini.</p>
+
+<h2>Hak penggunaan</h2>
+<p>Kami memberimu hak noneksklusif yang tidak dapat dialihkan untuk memakai gim ini bagi keperluan pribadi dan nonkomersial. Kode, gambar, dan teks adalah milik kami atau pemberi lisensi kami. Kecuali jika diizinkan hukum, kamu tidak boleh menyalin dan menyebarkan gim ini, menjualnya, atau menerbitkan versi yang diubah. Kamu boleh membagikan video permainan dan tangkapan layar.</p>
+
+<h2>Usia</h2>
+<p>Gim ini tidak ditujukan untuk anak di bawah 13 tahun. Kalau kamu belum dewasa, minta izin orang tua atau wali sebelum membeli.</p>
+
+<h2>Iklan dan versi bebas iklan</h2>
+<p>Gim ini gratis dan menampilkan iklan. Kamu bisa menghapus iklan dengan sekali bayar lewat Google Play. Ini bukan langganan. Harganya ditampilkan di Google Play sebelum kamu membeli. Pembelian dipulihkan saat kamu memasang ulang gim dengan akun Google Play yang sama.</p>
+
+<h2>Pengembalian dana</h2>
+<p>Pembayaran ditangani Google Play. Kamu bisa meminta pengembalian dana lewat <a href="https://support.google.com/googleplay/answer/2479637">Google Play</a> atau dengan menulis kepada kami. Hak pembatalan dan pengembalian danamu menurut hukum tetap terjaga.</p>
+
+<h2>Simpanan kariermu</h2>
+<p>Simpanan kariermu hanya ada di perangkatmu. Simpanan bisa hilang kalau kamu mencopot gim, menghapus datanya, atau berganti perangkat. Kami tidak punya salinannya, jadi kami tidak bisa memulihkannya.</p>
+
+<h2>Fiksi</h2>
+<p>Pemain, klub, dan peristiwa dalam gim ini fiktif. Gim ini tidak terkait dengan klub, liga, federasi, atau pesepak bola nyata mana pun. Nama yang kamu berikan kepada klub hanya terlihat di perangkatmu.</p>
+
+<h2>Pembaruan dan tanggung jawab</h2>
+<p>Kami dapat memperbarui, mengubah, atau berhenti menyediakan gim ini. Kami tidak bisa menjamin gim ini berjalan tanpa gangguan atau kesalahan. Sejauh diizinkan hukum, kami tidak bertanggung jawab atas kerugian tidak langsung yang timbul dari penggunaan gim ini. Tidak ada bagian dari ketentuan ini yang membatasi tanggung jawab yang menurut hukum tidak dapat dibatasi, atau menghilangkan hakmu sebagai konsumen.</p>
+
+<h2>Hukum yang berlaku</h2>
+<p>Ketentuan ini tunduk pada hukum Republik Turki. Kalau kamu konsumen, kamu tetap memiliki perlindungan konsumen yang wajib berlaku di negara tempat tinggalmu dan hak untuk mengadu ke pengadilan dan otoritas yang berwenang di sana.</p>
+
+<h2>Perubahan</h2>
+<p>Kalau ketentuan ini berubah, versi terbaru dan tanggalnya akan diterbitkan di halaman ini.</p>
+
+<h2>Privasi dan kontak</h2>
+<p>Soal data, lihat <a href="futbol-temsilcisi-gizlilik.html#id">kebijakan privasi</a>. Pertanyaan: <a href="mailto:Altun.Canmert@outlook.com">Altun.Canmert@outlook.com</a></p>
+
+<p class="esas">Kalau ada perbedaan antarterjemahan, teks bahasa Inggris yang berlaku; hak konsumenmu menurut hukum tetap terjaga.</p>
+</section>
 </body>
 </html>
