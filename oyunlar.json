@@ -1,0 +1,4 @@
+[
+  {"kod": "pawgency", "depo": "Pawgency", "paket": "com.nivtras.pawgency", "durum": "yakinda", "renk": "#F7B93E", "ekran": [2, 1, 6]},
+  {"kod": "futbol-temsilcisi", "depo": "FutbolTemsilcisi", "paket": "com.nivtras.agentino", "durum": "yakinda", "renk": "#1B4A85", "ekran": [2, 1, 4]}
+]

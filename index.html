@@ -1,47 +1,159 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nivtras Studio</title>
-<meta name="description" content="Nivtras Studio: Android oyunları / Android games">
+<meta name="description" content="Nivtras Studio makes Android games for short breaks.">
+<meta name="theme-color" content="#133B45">
+<meta property="og:title" content="Nivtras Studio">
+<meta property="og:description" content="Android games for short breaks.">
+<meta property="og:image" content="https://nivtras.github.io/marka/paylasim.png">
+<meta property="og:url" content="https://nivtras.github.io/">
+<link rel="icon" href="marka/simge.svg" type="image/svg+xml">
+<!-- Oyunlar oyunlar.js dosyasından gelir (araclar/site.py üretir). Sitenin kendi yazıları aşağıdaki YAZI tablosunda, 9 dilde. -->
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #1d2a22; }
-  h1, h2 { color: #123d2a; }
-  a { color: #17603f; }
-  .oyun { display: flex; gap: 1rem; align-items: flex-start; border-top: 1px solid #ccd; padding: 1.25rem 0; }
-  .oyun img { width: 80px; height: 80px; border-radius: 16px; flex: none; }
-  .oyun h2, .oyun p { margin: 0 0 .4rem; }
-  footer { border-top: 1px solid #ccd; padding-top: 1rem; }
+  :root { --gece: #133B45; --orman: #4FB286; --gunes: #FFC24B; --su: #58C4DD; --kar: #fff; --kenar: clamp(1.25rem, 5vw, 4.5rem); }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--gece); color: var(--kar); font: 400 1.0625rem/1.6 ui-rounded, "SF Pro Rounded", "Segoe UI Variable Text", "Segoe UI", Roboto, system-ui, sans-serif; overflow-x: hidden; }
+  a { color: inherit; text-underline-offset: .25em; text-decoration-thickness: .08em; }
+  :focus-visible { outline: 3px solid var(--gunes); outline-offset: 4px; border-radius: 6px; }
+  h1, h2 { font-weight: 800; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
+
+  .bas { position: relative; min-height: min(92svh, 780px); display: flex; flex-direction: column; overflow: hidden; }
+  .ust { position: relative; z-index: 2; display: flex; justify-content: flex-end; padding: 1.1rem var(--kenar); }
+  select { font: inherit; font-size: 1rem; min-height: 44px; padding: 0 .9rem; color: var(--kar); background: #1d4c58; border: 0; border-radius: 12px; cursor: pointer; }
+  .tanit { position: relative; z-index: 2; flex: 1; display: grid; place-content: center; justify-items: center; text-align: center; gap: 1.4rem; padding: 0 var(--kenar) clamp(9rem, 26vh, 15rem); }
+  .logo { width: min(19rem, 66vw); height: auto; display: block; }
+  .tanit p { font-size: clamp(1.15rem, 2.6vw, 1.5rem); line-height: 1.4; max-width: 28ch; text-wrap: balance; color: #d5e8e6; }
+  .dag { position: absolute; inset: auto 0 -1px; width: 100%; height: clamp(9rem, 32vh, 18rem); }
+
+  .oyun { background: var(--zemin); color: var(--yazi); overflow: hidden; }
+  .oyun > div { max-width: 1180px; margin: auto; padding: 0 var(--kenar); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .bilgi { padding: clamp(3rem, 7vw, 6rem) 0; }
+  .ikon { width: 88px; height: 88px; border-radius: 21px; display: block; margin-bottom: 1.4rem; }
+  .oyun h2 { font-size: clamp(2rem, 4.6vw, 3.25rem); }
+  .alt { font-weight: 600; font-size: 1.15rem; margin-top: .45rem; }
+  .aciklama { font-size: 1.15rem; margin-top: 1rem; max-width: 38ch; }
+  .durum { display: inline-flex; align-items: center; min-height: 50px; margin-top: 1.7rem; font-weight: 700; }
+  a.durum { padding: 0 1.5rem; border-radius: 14px; background: var(--yazi); color: var(--zemin); text-decoration: none; }
+  a.durum:hover { text-decoration: underline; }
+  .bag { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: .7rem; font-size: 1rem; }
+  .bag a { display: inline-flex; align-items: center; min-height: 44px; }
+  .ekranlar { display: flex; justify-content: center; align-self: end; height: clamp(22rem, 44vw, 34rem); }
+  .ekranlar img { width: 42%; max-width: 252px; height: auto; aspect-ratio: 9/16; align-self: flex-start; border-radius: 22px; border: 5px solid #12262c; background: #12262c; box-shadow: 0 18px 40px #0004; flex: none; }
+  .ekranlar img:nth-child(1) { order: 2; z-index: 2; margin-top: clamp(1.5rem, 4vw, 3.5rem); }
+  .ekranlar img:nth-child(2) { order: 1; margin: clamp(4.5rem, 9vw, 8rem) -9% 0 0; }
+  .ekranlar img:nth-child(3) { order: 3; margin: clamp(4.5rem, 9vw, 8rem) 0 0 -9%; }
+
+  footer { background: var(--gece); padding: clamp(3rem, 7vw, 5rem) var(--kenar); text-align: center; }
+  footer h2 { font-size: clamp(1.5rem, 3.4vw, 2.1rem); }
+  footer a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .6rem; font-size: 1.1rem; overflow-wrap: anywhere; color: var(--gunes); }
+  footer small { display: block; margin-top: 1.6rem; font-size: .95rem; color: #a9c6c8; }
+  noscript { display: block; padding: 2rem var(--kenar); }
+
+  @media (max-width: 760px) {
+    .oyun > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .bilgi { padding-bottom: 0; }
+    .ekranlar { height: min(92vw, 27rem); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ciz { stroke-dasharray: 1; animation: ciz .75s .15s cubic-bezier(.6, 0, .3, 1) both; }
+    .irmak { stroke-dasharray: 1; animation: ciz .8s .55s ease-out both; }
+    .kar { stroke-dasharray: 1; animation: ciz .35s .8s ease-out both, belir .01s .8s both; }
+    .gunes { animation: dog .65s .9s cubic-bezier(.2, .9, .3, 1.15) both; }
+    .ad { animation: belir .5s 1.15s both; }
+    @keyframes ciz { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    @keyframes dog { from { transform: translateY(210px); } }
+    @keyframes belir { from { opacity: 0; } }
+  }
 </style>
 </head>
 <body>
-<h1>Nivtras Studio</h1>
-<p>Android oyunları. / <span lang="en">Android games.</span></p>
-
-<!-- Yeni oyun: aşağıdaki "oyun" bölümünü kopyala; ikonu, metni ve gizlilik bağlantısını değiştir. -->
-<section class="oyun">
-  <img src="futbol-temsilcisi-ikon.png" alt="">
-  <div>
-    <h2>Agentino</h2>
-    <p>Genç yetenekleri keşfet, geliştir, doğru kulübe transfer et ve ajansını büyüt.</p>
-    <p lang="en">Be a football agent: find young talent, develop them, land the right transfer.</p>
-    <p><a href="futbol-temsilcisi-gizlilik.html">Gizlilik politikası / Privacy policy</a></p>
-    <p><a href="futbol-temsilcisi-sartlar.html">Kullanım şartları / Terms of service</a></p>
+<header class="bas">
+  <div class="ust"><select id="dil" aria-label="Language">
+    <option value="en" lang="en">English</option><option value="tr" lang="tr">Türkçe</option><option value="de" lang="de">Deutsch</option>
+    <option value="fr" lang="fr">Français</option><option value="it" lang="it">Italiano</option><option value="es" lang="es">Español</option>
+    <option value="pt" lang="pt-BR">Português</option><option value="pl" lang="pl">Polski</option><option value="id" lang="id">Indonesia</option>
+  </select></div>
+  <div class="tanit">
+    <h1><svg class="logo" viewBox="180 120 640 730" role="img" aria-label="Nivtras Studio">
+      <circle class="gunes" cx="556" cy="192" r="40" fill="#FFC24B"/>
+      <path class="ciz" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke="#4FB286" stroke-width="74" d="M325 455 432 180 566 455 673 180"/>
+      <g stroke="#fff" stroke-width="74"><path class="kar" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1" d="M432 180 406 247"/><path class="kar" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1" d="M432 180 464 247"/><path class="kar" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1" d="M673 180 647 247"/></g>
+      <path class="irmak" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke="#58C4DD" stroke-width="20" d="M290 540q35-30 70 0t70 0t70 0t70 0t70 0t70 0"/>
+      <g class="ad"><g transform="translate(208.36,640) scale(0.92)" fill="none" stroke="#FFFFFF" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(0,0)" d="M0,100V0L70,100V0"/><path transform="translate(104,0)" d="M8,0V100"/><path transform="translate(154,0)" d="M0,0L39,100L78,0"/><path transform="translate(266,0)" d="M0,0H70M35,0V100"/><path transform="translate(370,0)" d="M0,100V0H32A27,27 0 0 1 32,54H0M30,54L60,100"/><path transform="translate(464,0)" d="M0,100L40,0L80,100M15,66H65"/><path transform="translate(578,0)" d="M55,14C50,4 40,0 28,0C10,0 0,10 0,25C0,42 14,46 28,50C44,54 56,60 56,76C56,91 44,100 28,100C14,100 4,95 0,85"/></g><g transform="translate(374.6,792) scale(0.38)" fill="none" stroke="#FFC24B" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(0,0)" d="M55,14C50,4 40,0 28,0C10,0 0,10 0,25C0,42 14,46 28,50C44,54 56,60 56,76C56,91 44,100 28,100C14,100 4,95 0,85"/><path transform="translate(118,0)" d="M0,0H70M35,0V100"/><path transform="translate(250,0)" d="M0,0V69A31,31 0 0 0 62,69V0"/><path transform="translate(374,0)" d="M0,0V100H20A42,50 0 0 0 20,0Z"/><path transform="translate(498,0)" d="M8,0V100"/><path transform="translate(576,0)" d="M42,0A42,50 0 1 0 42,100A42,50 0 1 0 42,0Z"/></g></g>
+    </svg></h1>
+    <p data-y="slogan">Android games for short breaks.</p>
   </div>
-</section>
+  <svg class="dag" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path fill="#1C4F59" d="M0 190 130 96 215 150 372 28 520 162 610 110 742 206 880 92 985 158 1140 40 1290 150 1375 104 1440 140V300H0Z"/>
+    <path fill="#24666A" d="M0 236 160 158 268 214 430 118 598 232 735 172 905 246 1050 150 1190 226 1330 146 1440 212V300H0Z"/>
+    <path fill="#2F8073" d="M0 262C240 190 400 270 660 258S1080 200 1440 252V300H0Z"/>
+  </svg>
+</header>
+<main id="oyunlar"></main>
+<noscript>
+  <p>Pawgency: Vet Clinic: <a href="pawgency-gizlilik.html">Privacy policy</a>, <a href="pawgency-sartlar.html">Terms of service</a></p>
+  <p>Agentino: Football Agent Game: <a href="futbol-temsilcisi-gizlilik.html">Privacy policy</a>, <a href="futbol-temsilcisi-sartlar.html">Terms of service</a></p>
+</noscript>
+<footer>
+  <h2 data-y="yaz">Questions or ideas? Write to us.</h2>
+  <a href="mailto:Altun.Canmert@outlook.com">Altun.Canmert@outlook.com</a>
+  <small>Nivtras Studio</small>
+</footer>
+<script src="oyunlar.js"></script>
+<script>
+(function () {
+  var YAZI = {
+    en: { slogan: "Android games for short breaks.", yakinda: "Coming soon to Google Play", play: "View on Google Play", gizlilik: "Privacy policy", sartlar: "Terms of service", yaz: "Questions or ideas? Write to us.", dil: "Language" },
+    tr: { slogan: "Kısa molalar için Android oyunları.", yakinda: "Yakında Google Play'de", play: "Google Play'de gör", gizlilik: "Gizlilik politikası", sartlar: "Kullanım şartları", yaz: "Sorun ya da fikrin mi var? Bize yaz.", dil: "Dil" },
+    de: { slogan: "Android-Spiele für kurze Pausen.", yakinda: "Bald bei Google Play", play: "Bei Google Play ansehen", gizlilik: "Datenschutzerklärung", sartlar: "Nutzungsbedingungen", yaz: "Fragen oder Ideen? Schreib uns.", dil: "Sprache" },
+    fr: { slogan: "Des jeux Android pour les petites pauses.", yakinda: "Bientôt sur Google Play", play: "Voir sur Google Play", gizlilik: "Politique de confidentialité", sartlar: "Conditions d'utilisation", yaz: "Une question, une idée ? Écris-nous.", dil: "Langue" },
+    it: { slogan: "Giochi Android per brevi pause.", yakinda: "Presto su Google Play", play: "Vedi su Google Play", gizlilik: "Informativa sulla privacy", sartlar: "Termini di servizio", yaz: "Domande o idee? Scrivici.", dil: "Lingua" },
+    es: { slogan: "Juegos de Android para pausas cortas.", yakinda: "Próximamente en Google Play", play: "Ver en Google Play", gizlilik: "Política de privacidad", sartlar: "Términos de servicio", yaz: "¿Preguntas o ideas? Escríbenos.", dil: "Idioma" },
+    pt: { slogan: "Jogos para Android para pausas curtas.", yakinda: "Em breve no Google Play", play: "Ver no Google Play", gizlilik: "Política de Privacidade", sartlar: "Termos de Serviço", yaz: "Dúvidas ou ideias? Escreva para nós.", dil: "Idioma" },
+    pl: { slogan: "Gry na Androida na krótką przerwę.", yakinda: "Wkrótce w Google Play", play: "Zobacz w Google Play", gizlilik: "Polityka prywatności", sartlar: "Warunki korzystania", yaz: "Masz pytanie lub pomysł? Napisz do nas.", dil: "Język" },
+    id: { slogan: "Game Android untuk jeda singkat.", yakinda: "Segera hadir di Google Play", play: "Lihat di Google Play", gizlilik: "Kebijakan privasi", sartlar: "Ketentuan layanan", yaz: "Ada pertanyaan atau ide? Tulis kepada kami.", dil: "Bahasa" }
+  };
+  function tani(k) { k = (k || "").toLowerCase().split("-")[0]; if (k === "in") k = "id"; return YAZI[k] ? k : ""; }
+  function sakla(k) { try { if (k) localStorage.setItem("dil", k); return localStorage.getItem("dil"); } catch (e) { return ""; } }
+  function el(ad, sinif, yazi) { var e = document.createElement(ad); if (sinif) e.className = sinif; if (yazi) e.textContent = yazi; return e; }
+  function bag(yazi, adres, sinif) { var a = el("a", sinif, yazi); a.href = adres; return a; }
 
-<section class="oyun">
-  <img src="pawgency-ikon.png" alt="">
-  <div>
-    <h2>Pawgency</h2>
-    <p>Sevimli hastaları doğru yatağa taşı, iyileştir ve kendi hayvan kliniğini büyüt.</p>
-    <p lang="en">Carry cute patients to the right bed, cure them and grow your own vet clinic.</p>
-    <p><a href="pawgency-gizlilik.html">Gizlilik politikası / Privacy policy</a></p>
-    <p><a href="pawgency-sartlar.html">Kullanım şartları / Terms of service</a></p>
-  </div>
-</section>
-
-<footer>İletişim / Contact: <a href="mailto:Altun.Canmert@outlook.com">Altun.Canmert@outlook.com</a></footer>
+  function kart(o, d, y) {
+    var m = o.metin[d] || o.metin.en, ad = m[0].split(": "), s = el("section", "oyun"), k = el("div"), b = el("div", "bilgi");
+    s.id = o.kod;
+    s.style.setProperty("--zemin", o.renk);
+    s.style.setProperty("--yazi", o.koyu ? "#fff" : "#12262c");
+    var ikon = el("img", "ikon"); ikon.src = o.kod + "-ikon.png"; ikon.alt = ""; ikon.width = ikon.height = 88;
+    b.append(ikon, el("h2", "", ad[0]));
+    if (ad[1]) b.append(el("p", "alt", ad.slice(1).join(": ")));
+    b.append(el("p", "aciklama", m[1]));
+    b.append(o.play ? bag(y.play, "https://play.google.com/store/apps/details?id=" + o.play + "&hl=" + d, "durum") : el("p", "durum", y.yakinda));
+    var g = el("p", "bag");
+    g.append(bag(y.gizlilik, o.kod + "-gizlilik.html#" + d), bag(y.sartlar, o.kod + "-sartlar.html#" + d));
+    b.append(g); k.append(b);
+    var ed = o.ekran[d] ? d : "en", e = el("div", "ekranlar");
+    for (var i = 1; i <= (o.ekran[ed] || 0); i++) {
+      var r = el("img"); r.loading = "lazy"; r.width = 450; r.height = 800; r.alt = i === 1 ? ad[0] : ""; r.src = "ekran/" + o.kod + "/" + ed + "-" + i + ".webp";
+      e.append(r);
+    }
+    k.append(e); s.append(k);
+    return s;
+  }
+  function goster(d) {
+    var y = YAZI[d], ana = document.getElementById("oyunlar"), sec = document.getElementById("dil");
+    document.documentElement.lang = d === "pt" ? "pt-BR" : d;
+    document.querySelectorAll("[data-y]").forEach(function (e) { e.textContent = y[e.dataset.y]; });
+    sec.value = d; sec.setAttribute("aria-label", y.dil);
+    ana.replaceChildren.apply(ana, (window.OYUNLAR || []).map(function (o) { return kart(o, d, y); }));
+  }
+  document.getElementById("dil").addEventListener("change", function () { sakla(this.value); goster(this.value); });
+  goster(tani(new URLSearchParams(location.search).get("dil")) || tani(sakla()) || tani(navigator.language) || "en");
+  if (location.hash) { var h = document.getElementById(location.hash.slice(1)); if (h) h.scrollIntoView(); }
+})();
+</script>
 </body>
 </html>
