@@ -40,5 +40,5 @@ footer .orta { display: flex; flex-wrap: wrap; justify-content: space-between; g
 footer a { display: inline-flex; align-items: center; min-height: 44px; }
 footer a[href^="mailto"] { color: var(--gunes); }
 
-@media (max-width: 480px) { .sekme a { flex: 1; padding: .5rem .7rem; font-size: 1rem; } }
+@media (max-width: 480px) { .sekme a { flex: 0 1 auto; min-width: 0; padding: .5rem .55rem; font-size: .95rem; } }
 @media print { .ust, .sekme, footer { display: none; } .bant { background: none; color: #000; } }

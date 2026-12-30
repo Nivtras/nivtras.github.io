@@ -49,6 +49,11 @@ def bolumler(yol):
     return s
 
 
+def bol(ad):
+    """Uzun Almanca belge adları dar telefonda doğru yerden bölünsün."""
+    return ad.replace("Datenschutzerk", "Datenschutz&shy;erk").replace("Nutzungsbed", "Nutzungs&shy;bed")
+
+
 def belgeler(o, koyu, eksik):
     """Politika ve şartları ortak tasarıma (belge.css, belge.js) yerleştirir. Metne dokunmaz."""
     kod = o["kod"]
@@ -59,7 +64,7 @@ def belgeler(o, koyu, eksik):
         govde = ""
         for dil in [d for d in DILLER if d in diller]:
             lang, baslik, tarih, metin_ = diller[dil]
-            sekme = "".join(f'<a href="{kod}-{a}.html#{dil}"{" aria-current=" + chr(34) + "page" + chr(34) if a == ad else ""}>{re.split(r" ?: ", s[dil][1], maxsplit=1)[1]}</a>'
+            sekme = "".join(f'<a href="{kod}-{a}.html#{dil}"{" aria-current=" + chr(34) + "page" + chr(34) if a == ad else ""}>{bol(re.split(r" ?: ", s[dil][1], maxsplit=1)[1])}</a>'
                             for a, s in b.items() if dil in s)
             govde += f"""
 <section id="{dil}" lang="{lang}">
