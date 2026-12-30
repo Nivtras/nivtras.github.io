@@ -1,6 +1,61 @@
 // araclar/site.py üretir, elle değiştirme.
 window.OYUNLAR = [
  {
+  "kod": "suds-rugs",
+  "renk": "#FFC24B",
+  "koyu": false,
+  "metin": {
+   "en": [
+    "Suds & Rugs: Carpet Cleaning",
+    "Lather, scrub and rinse filthy rugs until the colors shine. Relax and wash!"
+   ],
+   "tr": [
+    "Suds & Rugs: Halı Yıkama",
+    "Kirli halıları köpürt, fırçala, durula; renkleri geri gelsin. Rahatla ve yıka!"
+   ],
+   "de": [
+    "Suds & Rugs: Teppichreinigung",
+    "Schäume, schrubbe und spüle dreckige Teppiche, bis die Farben leuchten."
+   ],
+   "fr": [
+    "Suds & Rugs : lavage de tapis",
+    "Fais mousser, frotte et rince des tapis crasseux. Détends-toi et lave !"
+   ],
+   "it": [
+    "Suds & Rugs: lava i tappeti",
+    "Insapona, strofina e sciacqua tappeti sporchissimi. Rilassati e lava!"
+   ],
+   "es": [
+    "Suds & Rugs: lava alfombras",
+    "Enjabona, cepilla y enjuaga alfombras muy sucias. ¡Relájate y lava!"
+   ],
+   "pt": [
+    "Suds & Rugs: lavar tapetes",
+    "Ensaboe, esfregue e enxágue tapetes imundos. Relaxe e lave!"
+   ],
+   "pl": [
+    "Suds & Rugs: pranie dywanów",
+    "Namydl, wyszoruj i spłucz brudne dywany, aż wrócą kolory. Zrelaksuj się!"
+   ],
+   "id": [
+    "Suds & Rugs: Cuci Karpet",
+    "Beri busa, sikat, dan bilas karpet kotor sampai warnanya kembali. Santai saja!"
+   ]
+  },
+  "ekran": {
+   "en": 3,
+   "tr": 3,
+   "de": 3,
+   "fr": 3,
+   "it": 3,
+   "es": 3,
+   "pt": 3,
+   "pl": 3,
+   "id": 3
+  },
+  "play": ""
+ },
+ {
   "kod": "sofa-last",
   "renk": "#6FC4EA",
   "koyu": false,
