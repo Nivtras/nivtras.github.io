@@ -1,6 +1,61 @@
 // araclar/site.py üretir, elle değiştirme.
 window.OYUNLAR = [
  {
+  "kod": "sofa-last",
+  "renk": "#6FC4EA",
+  "koyu": false,
+  "metin": {
+   "en": [
+    "Sofa Last: Moving Truck Puzzle",
+    "Pack the truck so every stop unloads cleanly. A puzzle about thinking ahead."
+   ],
+   "tr": [
+    "Sofa Last: Nakliyat Bulmacası",
+    "Kamyonu öyle yükle ki her durakta eşya sırayla insin. Bir yerleştirme bulmacası."
+   ],
+   "de": [
+    "Sofa Last: Umzugs-Puzzle",
+    "Belade den Laster so, dass an jedem Stopp alles der Reihe nach rauskommt."
+   ],
+   "fr": [
+    "Sofa Last: Puzzle déménagement",
+    "Charge le camion pour que chaque arrêt se décharge dans l'ordre."
+   ],
+   "it": [
+    "Sofa Last: Puzzle di traslochi",
+    "Carica il camion in modo che a ogni tappa tutto scenda in ordine."
+   ],
+   "es": [
+    "Sofa Last: Puzzle de mudanzas",
+    "Carga el camión para que en cada parada todo baje en orden."
+   ],
+   "pt": [
+    "Sofa Last: Puzzle de mudança",
+    "Carregue o caminhão para que tudo desça em ordem em cada parada."
+   ],
+   "pl": [
+    "Sofa Last: Gra o przeprowadzce",
+    "Załaduj ciężarówkę tak, by na każdym przystanku wszystko wyszło po kolei."
+   ],
+   "id": [
+    "Sofa Last: Puzzle Pindahan",
+    "Muat truk supaya barang turun berurutan di setiap perhentian."
+   ]
+  },
+  "ekran": {
+   "en": 3,
+   "tr": 3,
+   "de": 3,
+   "fr": 3,
+   "it": 3,
+   "es": 3,
+   "pt": 3,
+   "pl": 3,
+   "id": 3
+  },
+  "play": ""
+ },
+ {
   "kod": "pawgency",
   "renk": "#F7B93E",
   "koyu": false,
