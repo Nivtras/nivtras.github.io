@@ -23,7 +23,8 @@
 
   .bas { position: relative; min-height: min(92svh, 780px); display: flex; flex-direction: column; overflow: hidden; }
   .ust { position: relative; z-index: 2; display: flex; justify-content: flex-end; padding: 1.1rem var(--kenar); }
-  select { font: inherit; font-size: 1rem; min-height: 44px; padding: 0 .9rem; color: var(--kar); background: #1d4c58; border: 0; border-radius: 12px; cursor: pointer; }
+  select { appearance: none; font: inherit; font-size: 1rem; min-height: 44px; padding: 0 2.6rem 0 1rem; color: var(--kar); border: 0; border-radius: 12px; cursor: pointer;
+    background: #1d4c58 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 4.500 4.500 4.500-4.500'/%3E%3C/svg%3E") no-repeat right 1rem center / 12px; }
   .tanit { position: relative; z-index: 2; flex: 1; display: grid; place-content: center; justify-items: center; text-align: center; gap: 1.4rem; padding: 0 var(--kenar) clamp(9rem, 26vh, 15rem); }
   .logo { width: min(19rem, 66vw); height: auto; display: block; }
   .tanit p { font-size: clamp(1.15rem, 2.6vw, 1.5rem); line-height: 1.4; max-width: 28ch; text-wrap: balance; color: #d5e8e6; }
@@ -152,7 +153,7 @@
     sec.value = d; sec.setAttribute("aria-label", y.dil);
     ana.replaceChildren.apply(ana, (window.OYUNLAR || []).map(function (o) { return kart(o, d, y); }));
   }
-  document.getElementById("dil").addEventListener("change", function () { sakla(this.value); goster(this.value); });
+  document.getElementById("dil").addEventListener("change", function () { sakla(this.value); history.replaceState(null, "", location.pathname); goster(this.value); });
   goster(tani(new URLSearchParams(location.search).get("dil")) || tani(sakla()) || tani(navigator.language) || "en");
   if (location.hash) { var h = document.getElementById(location.hash.slice(1)); if (h) h.scrollIntoView(); }
 })();

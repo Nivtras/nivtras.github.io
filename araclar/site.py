@@ -7,12 +7,14 @@
 Oyun depoları bu klasörün yanında durur (../<Depo>). Kaynak: docs/magaza/. Depo ya da dosya yoksa sitedeki eskisi kalır.
 Commit ve push yapmaz. Sıra, renk ve seçilen görüntüler oyunlar.json içinden elle değişir. Gerekli: Pillow.
 """
-import json, pathlib, re, sys
+import html, json, pathlib, re, sys
 from PIL import Image
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
 DILLER = ["en", "tr", "de", "fr", "it", "es", "pt", "pl", "id"]
 LISTE, VERI = KOK / "oyunlar.json", KOK / "oyunlar.js"
+KAYNAK = KOK / "araclar" / "kaynak"  # politika ve şartların oyun depolarındaki hali, aynen
+DIL_ADI = {"en": "English", "tr": "Türkçe", "de": "Deutsch", "fr": "Français", "it": "Italiano", "es": "Español", "pt": "Português", "pl": "Polski", "id": "Indonesia"}
 
 
 def metin(yol):
@@ -39,6 +41,72 @@ def koyu_mu(renk):
     return .2126 * d[0] + .7152 * d[1] + .0722 * d[2] < .2
 
 
+def bolumler(yol):
+    """Kaynak sayfadaki diller: {dil: (lang, başlık, tarih, kalan metin)}. Başlık 'Oyun: Belge', ardından tarih satırı gelir."""
+    s = {}
+    for dil, lang, ic in re.findall(r'(?s)<section id="(\w+)" lang="([^"]+)">(.*?)</section>', yol.read_text(encoding="utf8")):
+        s[dil] = (lang, *re.fullmatch(r"(?s)\s*<h1>(.*?)</h1>\s*<p>(.*?)</p>(.*)", ic).groups())
+    return s
+
+
+def belgeler(o, koyu, eksik):
+    """Politika ve şartları ortak tasarıma (belge.css, belge.js) yerleştirir. Metne dokunmaz."""
+    kod = o["kod"]
+    b = {ad: bolumler(KAYNAK / f"{kod}-{ad}.html") for ad in ("gizlilik", "sartlar") if (KAYNAK / f"{kod}-{ad}.html").exists()}
+    secenek = "".join(f'<option value="{d}" lang="{d}">{a}</option>' for d, a in DIL_ADI.items())
+    for ad, diller in b.items():
+        eksik += [f"{kod}-{ad}: {d} bölümü yok" for d in DILLER if d not in diller]
+        govde = ""
+        for dil in [d for d in DILLER if d in diller]:
+            lang, baslik, tarih, metin_ = diller[dil]
+            sekme = "".join(f'<a href="{kod}-{a}.html#{dil}"{" aria-current=" + chr(34) + "page" + chr(34) if a == ad else ""}>{re.split(r" ?: ", s[dil][1], maxsplit=1)[1]}</a>'
+                            for a, s in b.items() if dil in s)
+            govde += f"""
+<section id="{dil}" lang="{lang}">
+<div class="bant"><div class="orta">
+<img src="{kod}-ikon.png" alt="" width="72" height="72">
+<h1>{baslik}</h1>
+<p class="tarih">{tarih}</p>
+<nav class="sekme">{sekme}</nav>
+</div></div>
+<div class="metin"><div class="orta">
+{metin_.strip()}
+</div></div>
+</section>
+"""
+        baslik = diller["en"][1]
+        (KOK / f"{kod}-{ad}.html").write_text(f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{baslik}</title>
+<meta name="theme-color" content="#133B45">
+<link rel="icon" href="marka/simge.svg" type="image/svg+xml">
+<!-- araclar/site.py üretir, elle değiştirme. Metin: araclar/kaynak/{kod}-{ad}.html, tasarım: belge.css -->
+<link rel="stylesheet" href="belge.css">
+<style>:root {{ --zemin: {o["renk"]}; --yazi: {"#fff" if koyu else "#12262c"}; }}</style>
+<script>document.documentElement.dataset.dil = "";</script>
+</head>
+<body>
+<header class="ust"><div class="orta">
+<a href="./" data-ana><img src="marka/simge.svg" alt="Nivtras Studio" width="38" height="38"><span>Home</span></a>
+<select id="dil" aria-label="Language">{secenek}</select>
+</div></header>
+<main>{govde}</main>
+<footer><div class="orta">
+<a href="./" data-ana><span>Home</span></a>
+<a href="mailto:Altun.Canmert@outlook.com">Altun.Canmert@outlook.com</a>
+</div></footer>
+<script src="belge.js"></script>
+</body>
+</html>
+""", encoding="utf8", newline="\n")
+        duz = lambda x: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r'(?s)<nav class="sekme">.*?</nav>', "", x)))).strip()
+        cikan = dict(re.findall(r'(?s)<section id="(\w+)"[^>]*>(.*?)</section>', (KOK / f"{kod}-{ad}.html").read_text(encoding="utf8")))
+        assert all(duz(cikan[d]) == duz("<p>".join(diller[d][1:])) for d in diller), f"{kod}-{ad}: metin kaynakla aynı değil"
+
+
 def yenile(o, eski, eksik):
     m, kod = KOK.parent / o["depo"] / "docs" / "magaza", o["kod"]
     v = {"kod": kod, "renk": o["renk"], "koyu": koyu_mu(o["renk"]), "metin": eski.get("metin", {}), "ekran": eski.get("ekran", {}),
@@ -51,10 +119,11 @@ def yenile(o, eski, eksik):
     for ad in ("gizlilik", "sartlar"):
         kaynak, hedef = m / f"{ad}.html", KOK / f"{kod}-{ad}.html"
         if kaynak.exists():
-            hedef.write_bytes(kaynak.read_bytes().replace(b"\r\n", b"\n"))
-        if not hedef.exists():
+            KAYNAK.mkdir(exist_ok=True)
+            (KAYNAK / hedef.name).write_bytes(kaynak.read_bytes().replace(b"\r\n", b"\n"))
+        if not (KAYNAK / hedef.name).exists():
             eksik.append(f"{kod}: {ad}.html yok")
-        elif "{{" in hedef.read_text(encoding="utf8"):
+        elif "{{" in (KAYNAK / hedef.name).read_text(encoding="utf8"):
             eksik.append(f"{hedef.name}: doldurulmamış alan var")
     klasor = KOK / "ekran" / kod
     klasor.mkdir(parents=True, exist_ok=True)
@@ -99,6 +168,8 @@ def main(a):
         eski = {o["kod"]: o for o in json.loads(VERI.read_text(encoding="utf8").split("=", 1)[1].rstrip().rstrip(";"))}
     eksik = []
     veri = [yenile(o, eski.get(o["kod"], {}), eksik) for o in liste]
+    for o, v in zip(liste, veri):
+        belgeler(o, v["koyu"], eksik)
     LISTE.write_text("[\n" + ",\n".join("  " + json.dumps(o, ensure_ascii=False) for o in liste) + "\n]\n", encoding="utf8", newline="\n")
     VERI.write_text("// araclar/site.py üretir, elle değiştirme.\nwindow.OYUNLAR = " + json.dumps(veri, ensure_ascii=False, indent=1) + ";\n", encoding="utf8", newline="\n")
     # JavaScript kapalıyken de politikalara ulaşılsın

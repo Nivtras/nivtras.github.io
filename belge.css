@@ -1,0 +1,44 @@
+/* Gizlilik ve şartlar sayfaları. Sayfaları araclar/site.py üretir; tasarım yalnız buradan değişir. */
+:root { --gece: #133B45; --yuzey: #1d4c58; --murekkep: #12262c; --gunes: #FFC24B; --kenar: clamp(1.25rem, 5vw, 4.5rem); }
+* { box-sizing: border-box; margin: 0; }
+body { background: #fff; color: var(--murekkep); font: 400 1.0625rem/1.7 ui-rounded, "SF Pro Rounded", "Segoe UI Variable Text", "Segoe UI", Roboto, system-ui, sans-serif; overflow-wrap: break-word; }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: .08em; }
+:focus-visible { outline: 3px solid #1f7fb0; outline-offset: 3px; border-radius: 6px; }
+.orta { max-width: 46rem; margin: 0 auto; }
+
+.ust { position: sticky; top: 0; z-index: 3; background: var(--gece); color: #fff; padding: .6rem var(--kenar); }
+.ust .orta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.ust a { display: inline-flex; align-items: center; gap: .7rem; min-height: 44px; font-weight: 700; text-decoration: none; }
+.ust a:hover span { text-decoration: underline; }
+.ust img { width: 38px; height: 38px; border-radius: 10px; }
+.ust :focus-visible, footer :focus-visible { outline-color: var(--gunes); }
+select { appearance: none; font: inherit; font-size: 1rem; min-height: 44px; padding: 0 2.6rem 0 1rem; color: #fff; border: 0; border-radius: 12px; cursor: pointer;
+  background: var(--yuzey) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 4.500 4.500 4.500-4.500'/%3E%3C/svg%3E") no-repeat right 1rem center / 12px; }
+html:not([data-dil]) select { display: none; }
+
+html[data-dil] main > section { display: none; scroll-margin-top: 100vh; }
+html[data-dil] main > section.acik { display: block; }
+.bant { background: var(--zemin); color: var(--yazi); padding: clamp(2rem, 5vw, 3.25rem) var(--kenar) 0; }
+.bant img { width: 72px; height: 72px; border-radius: 17px; display: block; margin-bottom: 1.1rem; }
+h1 { font-size: clamp(1.7rem, 5.4vw, 2.6rem); font-weight: 800; line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+.tarih { margin-top: .6rem; }
+.sekme { display: flex; gap: .25rem; margin-top: 1.8rem; }
+.sekme a { display: flex; align-items: center; min-height: 48px; padding: .5rem 1.1rem; font-weight: 600; line-height: 1.25; border-radius: 12px 12px 0 0; }
+.sekme a[aria-current] { background: #fff; color: var(--murekkep); text-decoration: none; }
+
+.metin { padding: clamp(1.8rem, 4vw, 2.75rem) var(--kenar) clamp(3rem, 7vw, 5rem); }
+.metin h2 { font-size: 1.3rem; font-weight: 750; line-height: 1.3; color: var(--gece); margin: 2.3rem 0 .5rem; text-wrap: balance; }
+.metin p + p, .metin ul + p { margin-top: .9rem; }
+.metin ul { margin-top: .7rem; padding-left: 1.3rem; }
+.metin li { margin-top: .35rem; padding-left: .2rem; }
+.metin li::marker { color: #3a9a70; }
+.metin a { color: #17607f; }
+.metin .esas { margin-top: 2.3rem; padding-top: 1.2rem; border-top: 1px solid #d5dfe0; }
+
+footer { background: var(--gece); color: #fff; padding: 2.2rem var(--kenar); }
+footer .orta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 2rem; }
+footer a { display: inline-flex; align-items: center; min-height: 44px; }
+footer a[href^="mailto"] { color: var(--gunes); }
+
+@media (max-width: 480px) { .sekme a { flex: 1; padding: .5rem .7rem; font-size: 1rem; } }
+@media print { .ust, .sekme, footer { display: none; } .bant { background: none; color: #000; } }
